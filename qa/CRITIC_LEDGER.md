@@ -16,6 +16,8 @@ have closed some of these; night one must re-test every item rather than trust t
 
 ## OPEN
 
+**Re-test 2026-11-29 (Sunday, weekly pass; no src/netlify/public commits in 36h, bundle main.72136695 unchanged):** doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 62/63 (only fleet.reintro.day_logged = X25 date drift); bundle/ledger/grep probes identical to 11-28 (M12 D01 N07 X16 X33 X34 X37 N08 X24 X51 X73 X31 still open; M01 WONTFIX). Weekly code-lens pass found 1 new item (X76). Digest: no open tickets, no lab waiting.
+
 **Re-test 2026-11-28 (Saturday; no src/netlify/public commits in 36h, bundle main.72136695 unchanged, no deep walk):** doors sealed; regress_all 62/63 (only fleet.reintro.day_logged = X25 date drift); ledger_probes and bundle_probes identical to 11-27 (M12 D01 N07 still open; M01 WONTFIX). **HARNESS DRIFT FOUND:** ledger_grep_probes.py ran greps relative to qa/, so src/ was never searched and X34 X37 N08 X24 X31 showed false PASS on 11-26/27. Re-keyed (chdir to repo root; X73/X13 paths now src/pages/). Real result: X34 X37 N08 X24 X31 X73 all STILL OPEN (strings present in src and live bundle); X13 Dashboard emoji gone but arrow ReintroductionSurvey.js:546 and SlipupSurvey italics (X52) remain. No item closed, none new.
 
 **Re-test 2026-11-27 (Friday; no src/netlify/public commits in 36h, bundle main.72136695 unchanged, no deep walk):** doors sealed; regress_all 62/63 (only fleet.reintro.day_logged = X25 date drift); ledger_probes, bundle_probes, grep probes identical to 11-26 (M12 D01 N07 X16 X33 X51 still open; M01 WONTFIX). No item closed, none new.
@@ -167,6 +169,7 @@ have closed some of these; night one must re-test every item rather than trust t
 | X73 | 11-22 | reintro | LOW | CommonTrackDecision.js:131,142 native alert() for save errors; setSaving not reset on throw | inline error, try/finally | - | OPEN (2026-11-22) |
 | X74 | 11-22 | reintro | LOW | ReintroductionSurvey.js ~352-357 food_map upsert fails after one retry, console.error only; user still sees "added to your Safe list" | re-read before success line | - | OPEN (2026-11-22) |
 | X75 | 11-22 | ask | LOW | Ask landing "I know your Food Map... and your lab results" cannot answer "is this protocol right for me" without invented claims (X22) | resolve with X22 static FAQ | - | OPEN (2026-11-22) |
+| X76 | 11-29 | signup | MED | Signup.js:58: profile upsert retried once on error, but the retry's `{error}` is never checked and the try/catch is dead (supabase-js returns errors, does not throw). A second failure leaves a paid-flow account with no profiles row and no message | check the retry's error and surface 'we couldn't finish setting up, tap to retry' | grep: Signup.js retry result is checked | OPEN (found 2026-11-29) |
 
 ## FIXED
 | id | evidence (tonight's fresh re-test) |
