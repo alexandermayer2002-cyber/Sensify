@@ -16,6 +16,8 @@ have closed some of these; night one must re-test every item rather than trust t
 
 ## OPEN
 
+**Re-test 2026-12-01 (Tuesday; no src/netlify/public commits in 36h, bundle main.72136695 unchanged, no deep walk):** doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 59 PASS / 1 FAIL (fleet.reintro.day_logged = X25 date drift), run completed; ledger/bundle/grep probes identical to 11-30 (M12 D01 N07 X16 X33 X34 X37 N08 X24 X51 X31 X73 still open; M01 WONTFIX). No item closed, none new. Digest: no open tickets, no lab waiting.
+
 **Re-test 2026-11-30 (Monday; no src/netlify/public commits in 36h, bundle main.72136695 unchanged, no deep walk):** doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 60 PASS / 1 FAIL (fleet.reintro.day_logged = X25 date drift), run hit my 25-min cap in FAULT INJECTION so the last ~2 checks are unrun (same as 11-21); ledger/bundle/grep probes identical to 11-29 (M12 D01 N07 X16 X33 X34 X37 N08 X24 X51 X31 still open; M01 WONTFIX; X73 X13 SKIP). No item closed, none new. Digest: no open tickets, no lab waiting.
 
 **Re-test 2026-11-29 (Sunday, weekly pass; no src/netlify/public commits in 36h, bundle main.72136695 unchanged):** doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 62/63 (only fleet.reintro.day_logged = X25 date drift); bundle/ledger/grep probes identical to 11-28 (M12 D01 N07 X16 X33 X34 X37 N08 X24 X51 X73 X31 still open; M01 WONTFIX). Weekly code-lens pass found 1 new item (X76). Digest: no open tickets, no lab waiting.
