@@ -16,6 +16,8 @@ have closed some of these; night one must re-test every item rather than trust t
 
 ## OPEN
 
+**Re-test 2026-12-03 (Thursday; no src/netlify/public commits in 36h, bundle main.72136695 unchanged, no deep walk):** doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 62/63 (only fleet.reintro.day_logged = X25 date drift); ledger/bundle/grep probes identical to 12-02 (M12 D01 N07 X16 X33 X34 X37 N08 X24 X51 X31 X73 still FAIL = still open; M01 WONTFIX). No closes, no new items.
+
 **Re-test 2026-12-02 (Wednesday; no src/netlify/public commits in 36h, bundle main.72136695 unchanged, no deep walk):** doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 62/63 (base 23/23 + fleet/sentinel/fault 39/40; only fleet.reintro.day_logged = X25 date drift; first full run hit a Playwright EPIPE in the fleet stage, harness noise, fleet re-run clean); ledger_probes, bundle_probes, grep probes identical to 12-01 (M12 D01 N07 X16 X33 X34 X37 N08 X24 X51 X31 X73 still FAIL = still open). No closes, no new items.
 
 **Re-test 2026-12-01 (Tuesday; no src/netlify/public commits in 36h, bundle main.72136695 unchanged, no deep walk):** doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 59 PASS / 1 FAIL (fleet.reintro.day_logged = X25 date drift), run completed; ledger/bundle/grep probes identical to 11-30 (M12 D01 N07 X16 X33 X34 X37 N08 X24 X51 X31 X73 still open; M01 WONTFIX). No item closed, none new. Digest: no open tickets, no lab waiting.
