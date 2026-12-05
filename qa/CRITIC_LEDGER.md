@@ -16,6 +16,8 @@ have closed some of these; night one must re-test every item rather than trust t
 
 ## OPEN
 
+**Re-test 2026-12-05 (Saturday; no src/netlify/public commits in 36h, bundle main.72136695 unchanged, no deep walk):** doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 62/63 full run (only fleet.reintro.day_logged = X25 date drift); ledger/bundle/grep probes identical to 12-04 (M12 D01 N07 X16 X33 X34 X37 N08 X24 X51 X31 X73 still FAIL = still open; M01 WONTFIX). No item closed, none new.
+
 **Re-test 2026-12-04 (Friday; no src/netlify/public commits in 36h, bundle main.72136695 unchanged, no deep walk):** doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 60 PASS / 1 FAIL (fleet.reintro.day_logged = X25 date drift), cut by 25-min cap in fault injection; ledger/bundle/grep probes identical to 12-03 (M12 D01 N07 X16 X33 X34 X37 N08 X24 X51 X31 X73 still FAIL = still open; M01 WONTFIX). No closes, no new items. Digest: no open tickets, no lab waiting.
 
 **Re-test 2026-12-03 (Thursday; no src/netlify/public commits in 36h, bundle main.72136695 unchanged, no deep walk):** doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 62/63 (only fleet.reintro.day_logged = X25 date drift); ledger/bundle/grep probes identical to 12-02 (M12 D01 N07 X16 X33 X34 X37 N08 X24 X51 X31 X73 still FAIL = still open; M01 WONTFIX). No closes, no new items.
