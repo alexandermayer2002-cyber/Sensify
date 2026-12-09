@@ -54,6 +54,23 @@ const css = `
   .mk-hero.dark .mk-hero-orb1 { position: absolute; top: -70px; left: -40px; width: 260px; height: 260px; border-radius: 50%; background: #8BAE8A; opacity: 0.12; pointer-events: none; animation: mkHeroGlow 6s ease-in-out infinite; }
   .mk-hero.dark .mk-hero-orb2 { position: absolute; bottom: -80px; right: -40px; width: 220px; height: 220px; border-radius: 50%; background: #E8941F; opacity: 0.06; pointer-events: none; }
   @keyframes mkHeroGlow { 0%, 100% { opacity: 0.07; } 50% { opacity: 0.14; } }
+  .mk-wm { position: relative; display: inline-flex; align-items: flex-end; font-family: 'Fraunces', var(--font-display), serif; font-size: 46px; font-weight: 400; letter-spacing: -0.8px; line-height: 1; margin: 0 auto 14px; padding: 0 4px; }
+  .mk-wm-word { position: relative; color: #FAF8F4; }
+  .mk-wm-shine { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; background: linear-gradient(105deg, transparent 0%, transparent 40%, rgba(214,235,210,.0) 43%, rgba(232,245,228,.95) 50%, rgba(214,235,210,.0) 57%, transparent 60%, transparent 100%); background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; animation: mkwSweep 6.5s ease-in-out 1.5s infinite; }
+  .mk-wm-ch { display: inline-block; opacity: 0; transform: translateY(18px); filter: blur(6px); animation: mkwRise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .mk-wm-dot { position: relative; width: 11px; height: 11px; margin: 0 0 6px 6px; flex-shrink: 0; }
+  .mk-wm-dot::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #8BAE8A; box-shadow: 0 0 14px 2px rgba(139,174,138,.55); transform: scale(0); animation: mkwDotIn .5s cubic-bezier(.3,1.6,.5,1) .75s forwards, mkwBreathe 3.6s ease-in-out 1.3s infinite; }
+  .mk-wm-dot i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(139,174,138,.7); opacity: 0; animation: mkwRipple 3.6s cubic-bezier(.2,.6,.3,1) 1.3s infinite; }
+  .mk-wm-dot i:nth-child(2) { animation-delay: 2.5s; } .mk-wm-dot i:nth-child(3) { animation-delay: 3.7s; }
+  .mk-wm-tag { opacity: 0; animation: mkwFade .8s ease 1.1s forwards; }
+  @keyframes mkwRise { to { opacity: 1; transform: none; filter: none; } }
+  @keyframes mkwDotIn { to { transform: scale(1); } }
+  @keyframes mkwBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+  @keyframes mkwRipple { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(5.5); opacity: 0; } }
+  @keyframes mkwSweep { 0%, 15% { background-position: 100% 0; } 55%, 100% { background-position: 0% 0; } }
+  @keyframes mkwFade { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .mk-wm-ch, .mk-wm-tag { opacity: 1; transform: none; filter: none; animation: none; } .mk-wm-shine, .mk-wm-dot i { animation: none; } .mk-wm-shine { display: none; } .mk-wm-dot::before { transform: none; animation: none; } }
+  @media (max-width: 600px) { .mk-wm { font-size: 38px; margin-bottom: 12px; } .mk-wm-dot { width: 9px; height: 9px; margin-bottom: 5px; margin-left: 5px; } }
   .mk-hero-eyebrow { font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0; color: rgba(139,174,138,0.95); text-transform: none; margin-bottom: 22px; }
   .mk-price-line { font-size: 13px; color: rgba(250,248,244,0.78); margin-top: 14px; }
   .mk-hero-inner { max-width: 960px; margin: 0 auto; }
@@ -648,7 +665,14 @@ export default function Marketing({ onGetStarted, onSignIn }) {
         <div className="mk-hero-centered" style={{ position: 'relative' }}>
           <div className="mk-hero-orb1"></div>
           <div className="mk-hero-orb2"></div>
-          <div className="mk-hero-eyebrow sn-rise" style={{ position: 'relative' }}>Test. Eliminate. Reintroduce. Know.</div>
+          <div className="mk-wm" role="img" aria-label="Sensify">
+            <span className="mk-wm-word" aria-hidden="true">
+              {'Sensify'.split('').map((ch, i) => <span key={i} className="mk-wm-ch" style={{ animationDelay: `${0.15 + i * 0.07}s` }}>{ch}</span>)}
+              <span className="mk-wm-shine">Sensify</span>
+            </span>
+            <span className="mk-wm-dot" aria-hidden="true"><i /><i /><i /></span>
+          </div>
+          <div className="mk-hero-eyebrow mk-wm-tag" style={{ position: 'relative' }}>Test. Eliminate. Reintroduce. Know.</div>
           <div className="mk-h1 centered sn-rise-2" style={{ position: 'relative' }}>Stop guessing what your body <em>can't{' '}handle.</em></div>
           <div className="mk-sub centered sn-rise-3" style={{ position: 'relative' }}>Bloating, brain fog, reflux, fatigue that keep coming back, and no way to know which food is behind them. A lab test only gives you suspects. Sensify puts each one on trial in your real life, fourteen days at a time, and rules it: Safe, Limit, or Avoid.</div>
           <div className="mk-actions centered sn-rise-4" style={{ position: 'relative' }}>
