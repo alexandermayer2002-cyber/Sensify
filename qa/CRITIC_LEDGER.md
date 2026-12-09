@@ -16,6 +16,8 @@ have closed some of these; night one must re-test every item rather than trust t
 
 ## OPEN
 
+**Live session 2026-12-09, later (Alex asked for a full site audit, pushed to main):** 17e52c4 marketing audit (terms explained, demo screens agree, tap targets, terms.html wording, Login CTA shows $399), 0b9424c animated Sensify wordmark in the hero. Live main.a187db28: all marketing probes PASS except M01 (WONTFIX). D01 closed. Audit's open asks for Alex: N07 check-in time, how the lab test actually happens (M02), 'our team checks your list' vs self-confirm, unsourced 'Almost none ever confirm it', founder unnamed on About, index.html blocks zoom (maximum-scale=1).
+
 **Live session 2026-12-09 (Alex present, approved code changes and push to main):** 45dc8f2 copy fixes (X16 X33 X34 N08), 17ad47f marketing restored to the pre-redesign layout (f8d50ff base) with the redesign's wording. Live main.faca9b83 re-tested: M12 X16 X33 X34 N08 now PASS, closed. X24 left as is: the admin text only renders when COMMON_TRACK_ENABLED is false, so it is never shown. N07 still open (Alex to give the real nightly check-in time).
 
 **Re-test 2026-12-09 (Wednesday; no src/netlify/public commits in 36h, bundle main.72136695 unchanged, no deep walk):** doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 62/63 full run (only fleet.reintro.day_logged = X25 date drift); ledger/bundle/grep probes identical to 12-08 (M12 D01 N07 X16 X33 X34 X37 N08 X24 X51 X31 X73 X76 X77 still FAIL = still open; M01 WONTFIX). No item closed, none new. Digest: no open tickets, no lab waiting, nothing for Alex.
