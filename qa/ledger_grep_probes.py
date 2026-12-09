@@ -3,8 +3,8 @@ import re,subprocess,sys
 import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))  # probes grep src/: must run from repo root (fixed 2026-11-28; running from qa/ gave false PASS on X34 X37 N08 X24 X31)
 def g(p,paths="src netlify"):
     r=subprocess.run(f"grep -rniE '{p}' {paths} | head -3",shell=True,capture_output=True,text=True);return r.stdout.strip()
-P=[("X16","shipping_address present",lambda:bool(g("shipping_address"))),
-("X33","review queue implemented",lambda:bool(g("plan_change|review_queue|needs_review"))),
+P=[("X16","no at-home lab kit promise in Marketing (Alex chose copy fix 12-09)",lambda:not g("from home|at-home|done from home","src/pages/Marketing.js")),
+("X33","no flagged-case / plan-change human review promise (Alex chose copy fix 12-09)",lambda:not g("every flagged case is reviewed personally|bypass human judgment|personally reviewed first","src/pages/Marketing.js")),
 ("X34","'No medical history needed' gone",lambda:not g("No medical history needed","src")),
 ("X37","'Almost never' option merged",lambda:not g("Almost never","src")),
 ("N08","'\\$150 to \\$300' gone",lambda:not g("150 to .?\\$?300","src")),
