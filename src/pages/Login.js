@@ -150,7 +150,7 @@ export default function Login({ onSuccess, onSignup, onResumePaid }) {
   return (
     <div style={s.wrap}>
       <style>{INPUT_CSS}</style>
-      <div style={s.logo}>Sensify<em style={s.logoEm}>.</em></div>
+      <a href="/" aria-label="Sensify home" style={{ ...s.logo, textDecoration: 'none' }}>Sensify<em style={s.logoEm}>.</em></a>
       <div className="sn-card sn-rise" style={s.card}>
         <div style={s.title}>Welcome back.</div>
         <div style={s.sub}>Sign in to continue your program.</div>
@@ -170,7 +170,7 @@ export default function Login({ onSuccess, onSignup, onResumePaid }) {
         <div style={{ textAlign: 'center', marginTop: '12px' }}>
           <span style={{ ...s.link, fontSize: '13px' }} onClick={() => { setMode('forgot'); setError('') }}>Forgot password?</span>
         </div>
-        <div style={s.footer}>Don't have an account? <span style={s.link} onClick={onSignup}>Get started</span></div>
+        <div style={s.footer}>Don't have an account? <span style={s.link} onClick={onSignup}>Get started, $399</span></div>
         <div style={{ ...s.footer, marginTop: '8px', fontSize: '12px' }}>Paid but never finished setting up? <span style={s.link} onClick={() => { setMode('resume'); setError('') }}>Continue here</span></div>
       </div>
     </div>

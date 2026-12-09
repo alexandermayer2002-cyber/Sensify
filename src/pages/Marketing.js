@@ -111,7 +111,7 @@ const css = `
   .ph-badge { font-family: var(--font-body); font-size: 12px; font-weight: 500; color: white; background: var(--forest-500); padding: 7px 14px; border-radius: var(--r-pill); flex-shrink: 0; letter-spacing: 0; box-shadow: var(--shadow-pill); }
   .ph-name { font-family: var(--font-display); font-size: 28px; font-weight: 300; line-height: 1.05; }
   .ph-name em { font-style: italic; color: var(--forest-500); }
-  .ph-time { font-family: var(--font-body); font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--gray-faint); margin-top: 6px; }
+  .ph-time { font-family: var(--font-body); font-size: 13px; letter-spacing: 0; text-transform: none; color: #7A7A72; margin-top: 6px; line-height: 1.45; }
   .spine { position: relative; padding-left: 44px; }
   .spine::before { content: ''; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(#3D5C3C, rgba(61,92,60,0.15)); }
   .spine-step { position: relative; margin-bottom: 26px; }
@@ -200,7 +200,7 @@ const css = `
   .cta-section { padding: 96px 64px; text-align: center; }
   .cta-section h2 { font-family: var(--font-display); font-size: 40px; font-weight: 300; margin-bottom: 14px; letter-spacing: -1px; line-height: 1.1; }
   .cta-section h2 em { font-style: italic; color: var(--forest-500); }
-  .cta-section p { font-size: 14px; color: #73736A; margin-bottom: 30px; }
+  .cta-section p { font-size: 14px; color: #73736A; margin: 0 auto 30px; max-width: 560px; line-height: 1.65; }
   .cta-section .btn-p { padding: 17px 32px; font-size: 15px; border-radius: var(--r-pill); }
 
   .mk-footer { padding: 40px 64px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(56,62,48,0.08); background: transparent; }
@@ -210,6 +210,8 @@ const css = `
   .mk-footer-link { font-size: 12px; color: #7A7A72; cursor: pointer; }
   .mk-footer-link:hover { color: #1C1C1C; }
 
+  .prob-right { padding-top: 34px; }
+  .mk-total { font-size: 13px; color: #73736A; line-height: 1.65; margin-top: 22px; max-width: 640px; }
   .prob-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 40px; }
   .prob-card { background: var(--card-bg, var(--paper)); border-radius: var(--r-md); padding: 22px 20px; box-shadow: var(--shadow-1); }
   .prob-t { font-family: var(--font-display); font-size: 18px; font-weight: 400; margin-bottom: 7px; }
@@ -251,9 +253,15 @@ const css = `
     .fmshow { grid-template-columns: 1fr; gap: 28px; }
     .prob-grid { grid-template-columns: 1fr; }
     .prob-two { grid-template-columns: 1fr !important; gap: 8px !important; }
+    .prob-right { padding-top: 0; }
+    .ss { margin-bottom: 16px; }
+    .mk-page .sn-chip { min-height: 44px; }
+    .ph-head { flex-direction: column; align-items: flex-start; gap: 10px; }
     .cta-section { padding: 56px 22px !important; }
     .cta-section h2 { font-size: 32px; }
     .mk-footer { padding: 28px 22px; flex-direction: column; gap: 14px; text-align: center; }
+    .mk-footer-links { gap: 8px; }
+    .mk-footer-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
     .mk-actions { flex-direction: column; }
     .mk-actions.centered { flex-direction: column; }
     .btn-p, .btn-g { width: 100%; }
@@ -280,7 +288,8 @@ const FAQ_GROUPS = [
     group: 'Getting started',
     items: [
       { q: 'Do I need to already have a lab test?', a: 'No. A food sensitivity lab test is part of the program, and once your results are in you upload them and they are read straight into your protocol. Already have recent results? You can use those instead.' },
-      { q: "What's included in the price?", a: 'Everything: your lab test, the full elimination and reintroduction protocol, nightly and weekly check-ins, pattern detection that learns your baseline, personalized insights, and your completed verdicts. One payment covers it all, there is no separate lab bill and nothing else to buy. Current pricing is on the Pricing page.' },
+      { q: "What's included in the price?", a: 'Everything: your lab test, the full elimination and reintroduction protocol, nightly and weekly check-ins, pattern detection that weighs your sleep and stress, personalized insights, Ask Sensify, and your completed Food Map. One payment of $399 covers it all. There is no separate lab bill and nothing else to buy.' },
+      { q: 'How long does the whole program take?', a: 'It depends on how many foods you test. Elimination is always eight weeks (56 days). After that, each food gets its own fourteen-day trial, one food at a time. Six foods take 56 + 6 × 14 = 140 days, about four to five months. More foods means more trials.' },
       { q: 'How much time does it take each week?', a: 'The nightly check-in takes about thirty seconds. The weekly check-in takes about two minutes. During reintroduction you spend a few extra minutes logging symptoms. It is built to fit into normal life.' },
     ],
   },
@@ -289,10 +298,10 @@ const FAQ_GROUPS = [
     items: [
       { q: 'What makes Sensify different from just buying a test?', a: 'A lab test gives you a list. Sensify runs each food through a controlled fourteen-day reintroduction trial with nightly tracking, so by the end you have real evidence, from your own body, of what it does and does not tolerate. The test finds the suspects. Sensify puts each one on trial.' },
       { q: 'How do the nightly check-ins work?', a: 'Each night you log a quick snapshot: sleep, stress, hydration, whether you stayed on plan, and anything your body did that day. About thirty seconds. Every entry feeds a system that learns your patterns, cross-references your symptoms against your sleep and stress, and weighs all of it when your verdicts are decided.' },
-      { q: 'Does Sensify actually analyze my data?', a: 'Yes, and it shows its work. Sensify learns your personal baseline during elimination, spots when a bad week lines up with bad sleep or high stress rather than food, and brings that context into every verdict, so your sleep gets weighed before a food takes the blame. No standalone lab test can do any of that.' },
-      { q: "What if I don't see improvement during elimination?", a: 'Your symptom trends are monitored every week and flagged when improvement is not occurring. We look at compliance, hidden ingredients, and stress. Nothing about your plan changes without a reason shown to you.' },
+      { q: 'Does Sensify actually analyze my data?', a: 'Yes, and it shows its work. Sensify learns your personal patterns during elimination, spots when a bad week lines up with bad sleep or high stress rather than food, and brings that context into every verdict, so your sleep gets weighed before a food takes the blame. No standalone lab test can do any of that.' },
+      { q: "What if I don't see improvement during elimination?", a: 'Your weekly insight compares each week with your baseline and tells you plainly when things are not improving, and whether slips line up with it. If you log three off-plan days in a row, Sensify asks what is getting in the way, and the founder reads your answers and replies with specific guidance. Nothing about your plan changes without a reason shown to you.' },
       { q: 'Do I have to finish the whole protocol?', a: 'The full value comes from completing the protocol, since the reintroduction phase is where your verdicts are earned. You can stop anytime, but your verdicts are only complete once each food has been tested. We designed the program to keep each step light so finishing feels doable.' },
-      { q: 'What happens when I finish?', a: 'You receive your completed verdicts, yours to keep. You can also continue with Maintain, an optional monthly plan that keeps your verdicts working for you every day, with Ask Sensify on hand to check any food, menu, or meal against your results whenever you need it. Maintain pricing is on the Pricing page.' },
+      { q: 'What happens when I finish?', a: 'You receive your completed Food Map: every tested food with its verdict, yours to keep and download. You can also continue with Maintain, an optional $12.99 a month plan that keeps your verdicts working for you every day, with Ask Sensify on hand to check any food, menu, or meal against your results whenever you need it. It is never required.' },
     ],
   },
   {
@@ -300,7 +309,7 @@ const FAQ_GROUPS = [
     items: [
       { q: 'Is this a medical diagnosis?', a: 'No. Sensify is a wellness and educational program. It does not diagnose, treat, or cure any medical condition. If you have serious symptoms, always consult a licensed healthcare provider.' },
       { q: 'Is it safe to cut several foods for eight weeks?', a: 'For most healthy adults, yes, with ordinary care: the protocol removes specific suspect foods, not whole food groups blindly, and nothing stops you from covering the same nutrients from other sources. That said, this is exactly the question to bring to your doctor or dietitian first if you are pregnant or breastfeeding, underweight, managing a medical condition, or have a history of disordered eating. Sensify is a wellness program, not medical care, and it should never override professional advice.' },
-      { q: 'How accurate are IgG food sensitivity tests?', a: 'IgG tests measure immune reactivity, not confirmed intolerance. We treat your results as a starting hypothesis. The real evidence comes from the elimination and reintroduction protocol, which is why the protocol is the product, not the test.' },
+      { q: 'How accurate are IgG food sensitivity tests?', a: 'IgG tests largely reflect which foods your immune system has been exposed to. They do not confirm an intolerance. We treat your results as a starting hypothesis. The real evidence comes from the elimination and reintroduction protocol, which is why the protocol is the product, not the test.' },
       { q: 'What if it turns out food is not my problem?', a: 'That is a real and valuable answer, not a failure. Some people go through the protocol and find their body tolerates everything well. That means food sensitivity is unlikely to be driving what you feel, which saves you from years of cutting out foods for no reason and points you toward looking elsewhere. We would rather give you the honest truth than invent a problem that is not there. A clean result is still an answer you can trust and act on.' },
     ],
   },
@@ -348,11 +357,11 @@ const CheckIcon = () => (
 )
 
 const SHOWCASE_CAPTIONS = {
-  'Home': 'The day, the phase, the streak, your symptoms against baseline, and this week’s insight. One glance and you’re oriented.',
-  'History': 'Every week on the record, measured against your own baseline.',
-  'Reintro': 'Three days eating it, eleven days watching clean. Then the verdict.',
+  'Home': "The day, the phase, the streak, your symptoms against baseline, and this week's insight. One glance and you're oriented.",
+  'History': 'Every week on the record, measured against your baseline: the symptom ratings you gave at intake.',
+  'Reintro': 'One food at a time: three exposure days eating it, then eleven washout days without it. Day 14, the verdict.',
   'Verdicts': 'Safe. Limit. Avoid. Each one a card you earned, with the fourteen-day trial that proves it.',
-  'Ask Sensify': 'Knows your map, your lab results, and where you are in testing. Ask anything.',
+  'Ask Sensify': 'Knows your Food Map, your lab results, and where you are in testing. Ask anything.',
 }
 
 function ShowcaseScreen({ tab }) {
@@ -381,10 +390,9 @@ function ShowcaseScreen({ tab }) {
         <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', fontSize: 7.5, color: 'rgba(250,248,244,0.45)' }}><span>Day 42</span><span>14 days to reintroduction</span></div>
       </div>
       <div style={{ background: '#FFFFFF', borderRadius: 16, boxShadow: '0 2px 10px rgba(56,62,48,0.09)', padding: 11, marginBottom: 9 }}>
-        <div style={{ fontSize: 8.5, fontWeight: 600, color: '#1C1C1C', marginBottom: 6 }}>Currently avoiding <span style={{ fontWeight: 400, color: '#A8A69E' }}>· 8 foods</span></div>
+        <div style={{ fontSize: 8.5, fontWeight: 600, color: '#1C1C1C', marginBottom: 6 }}>Currently avoiding <span style={{ fontWeight: 400, color: '#A8A69E' }}>· 6 foods</span></div>
         <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
-          {[['Gluten', '#C95B5B', '#FAEAEA'], ['Corn', '#C95B5B', '#FAEAEA'], ['Dairy', '#D4894A', '#FDF2EA'], ['Eggs', '#D4894A', '#FDF2EA'], ['Soy', '#3D5C3C', '#EDF3ED'], ['Almond', '#3D5C3C', '#EDF3ED']].map(([f, fg, bg]) => <span key={f} style={{ background: bg, color: fg, borderRadius: 12, padding: '3px 8px', fontSize: 8.5, fontWeight: 600 }}>{f}</span>)}
-          <span style={{ background: '#F4F2EC', color: '#A8A69E', borderRadius: 12, padding: '3px 8px', fontSize: 8.5 }}>+ 2 more</span>
+          {[['Gluten', '#C95B5B', '#FAEAEA'], ['Dairy', '#C95B5B', '#FAEAEA'], ['Eggs', '#D4894A', '#FDF2EA'], ['Soy', '#D4894A', '#FDF2EA'], ['Oats', '#3D5C3C', '#EDF3ED'], ['Coffee', '#3D5C3C', '#EDF3ED']].map(([f, fg, bg]) => <span key={f} style={{ background: bg, color: fg, borderRadius: 12, padding: '3px 8px', fontSize: 8.5, fontWeight: 600 }}>{f}</span>)}
         </div>
         <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
           <span style={{ fontSize: 6.5, color: '#C95B5B' }}>● High</span>
@@ -394,10 +402,10 @@ function ShowcaseScreen({ tab }) {
       </div>
       <div style={{ background: '#FFFFFF', borderRadius: 16, boxShadow: '0 2px 10px rgba(56,62,48,0.09)', padding: 11, marginBottom: 9 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 6 }}>
-          <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#2C9D8A' }} />
+          <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#8BAE8A' }} />
           <span style={{ fontFamily: mono, fontSize: 7, letterSpacing: '0.8px', color: '#3D5C3C', textTransform: 'uppercase' }}>Week 6 insight</span>
         </div>
-        <div style={{ fontSize: 9.5, lineHeight: 1.65, color: '#1C1C1C' }}>Your bloating score has dropped for the third straight week, and your energy is holding above baseline. Staying the course to day 56 gives us the clean baseline we need before testing begins.</div>
+        <div style={{ fontSize: 9.5, lineHeight: 1.65, color: '#1C1C1C' }}>Your bloating score has dropped for the third straight week, and your energy is holding above baseline. Staying the course to day 56 gives every food a clean slate to be tested against.</div>
       </div>
       <div style={{ background: '#FFFFFF', borderRadius: 16, boxShadow: '0 2px 10px rgba(56,62,48,0.09)', padding: 11 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 7 }}>
@@ -429,11 +437,11 @@ function ShowcaseScreen({ tab }) {
           <div style={{ flex: 1, textAlign: 'center', fontSize: 9.5, color: '#8A8A82', padding: '4px 0' }}>Latest week</div>
         </div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-          <div style={{ fontFamily: serif, fontSize: 26, fontWeight: 300, color: '#2C9D8A', lineHeight: 1 }}>-41%</div>
+          <div style={{ fontFamily: serif, fontSize: 26, fontWeight: 300, color: '#3D5C3C', lineHeight: 1 }}>-41%</div>
           <div style={{ fontSize: 9.5, color: '#7A7A72' }}>avg vs baseline</div>
         </div>
-        <div style={{ fontSize: 8, color: '#A8A69E', marginBottom: 8 }}>across 9 weekly check-ins</div>
-        {[['Bloating', 'avg 3.4 · down 51%', 34, 70, '#2C9D8A'], ['Reflux', 'avg 2.8 · down 44%', 28, 50, '#2C9D8A'], ['Energy', 'avg 6.9 · up 38%', 69, 50, '#5DBF8A']].map(([label, delta, w, tick, color]) => (
+        <div style={{ fontSize: 8, color: '#A8A69E', marginBottom: 8 }}>across 8 weekly check-ins</div>
+        {[['Bloating', 'avg 3.4 · down 51%', 34, 70, '#3D5C3C'], ['Reflux', 'avg 2.8 · down 44%', 28, 50, '#3D5C3C'], ['Energy', 'avg 6.9 · up 38%', 69, 50, '#8BAE8A']].map(([label, delta, w, tick, color]) => (
         <div key={label} style={{ marginBottom: 7 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 8.5, marginBottom: 3 }}><span style={{ color: '#4A4A45', fontWeight: 500 }}>{label}</span><span style={{ color }}>{delta}</span></div>
           <div style={{ position: 'relative', height: 6, background: '#F0EEE7', borderRadius: 4 }}><div style={{ width: `${w}%`, height: 6, background: color, borderRadius: 4 }} /><div style={{ position: 'absolute', left: `${tick}%`, top: -3, width: 2, height: 12, background: '#999', borderRadius: 1 }} /></div>
@@ -442,7 +450,7 @@ function ShowcaseScreen({ tab }) {
       </div>
       <div style={{ background: '#FFFFFF', borderRadius: 16, boxShadow: '0 2px 10px rgba(56,62,48,0.09)', padding: '13px 13px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-          <span style={{ fontFamily: serif, fontSize: 14, color: '#1C1C1C' }}>Week 9</span>
+          <span style={{ fontFamily: serif, fontSize: 14, color: '#1C1C1C' }}>Week 8</span>
           <span style={{ display: 'inline-block', background: '#EDF3ED', color: '#3D5C3C', borderRadius: 12, padding: '2px 8px', fontSize: 8, fontWeight: 600 }}>Fully compliant</span>
         </div>
         <div style={{ display: 'flex', gap: 4, marginBottom: 8 }}>
@@ -456,8 +464,8 @@ function ShowcaseScreen({ tab }) {
         </div>
         <div style={{ fontSize: 8, color: '#7A7A72', marginBottom: 8 }}>Context: normal week, nothing unusual flagged.</div>
         <div style={{ borderTop: '1px solid rgba(0,0,0,0.06)', paddingTop: 8 }}>
-          <div style={{ fontFamily: mono, fontSize: 7, fontWeight: 500, letterSpacing: '0.12em', color: '#3D5C3C', textTransform: 'uppercase', marginBottom: 4 }}>Your week 9 insight</div>
-          <div style={{ fontSize: 8.5, color: '#4A4A45', lineHeight: 1.6 }}>Nine weeks in and both of your main symptoms are holding well below baseline, even with eggs mid-test. That is a strong signal.</div>
+          <div style={{ fontFamily: mono, fontSize: 7, fontWeight: 500, letterSpacing: '0.12em', color: '#3D5C3C', textTransform: 'uppercase', marginBottom: 4 }}>Your week 8 insight</div>
+          <div style={{ fontSize: 8.5, color: '#4A4A45', lineHeight: 1.6 }}>Eight weeks in and both of your main symptoms are holding well below baseline. Elimination is done, and every trial from here is read against this clean stretch.</div>
         </div>
       </div>
     </>
@@ -468,7 +476,7 @@ function ShowcaseScreen({ tab }) {
       <div style={{ position: 'relative', background: '#22301F', borderRadius: 14, padding: '15px 14px', overflow: 'hidden', boxShadow: '0 12px 30px rgba(34,48,31,0.28)', marginBottom: 9 }}>
         <div style={{ position: 'absolute', top: -40, right: -40, width: 130, height: 130, borderRadius: '50%', background: '#8BAE8A', opacity: 0.1 }} />
         <div style={{ position: 'relative', fontFamily: mono, fontSize: 7, letterSpacing: '1.2px', color: '#C9A227', textTransform: 'uppercase', marginBottom: 8 }}>Now testing</div>
-        <div style={{ position: 'relative', fontFamily: serif, fontSize: 21, fontWeight: 300, color: '#FAF8F4', marginBottom: 2 }}>Eggs</div>
+        <div style={{ position: 'relative', fontFamily: serif, fontSize: 21, fontWeight: 300, color: '#FAF8F4', marginBottom: 2 }}>Dairy</div>
         <div style={{ position: 'relative', fontSize: 9.5, color: 'rgba(250,248,244,0.55)', marginBottom: 11 }}>Trial day 4 of 14</div>
         <div style={{ position: 'relative', display: 'flex', gap: 2.5, marginBottom: 5 }}>
           {Array.from({ length: 14 }).map((_, i) => (
@@ -478,17 +486,17 @@ function ShowcaseScreen({ tab }) {
           ))}
         </div>
         <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', marginBottom: 9 }}>
-          <span style={{ fontFamily: mono, fontSize: 6, letterSpacing: '0.5px', color: '#8BAE8A' }}>EAT IT · DAYS 1–3</span>
-          <span style={{ fontFamily: mono, fontSize: 6, letterSpacing: '0.5px', color: 'rgba(250,248,244,0.45)' }}>WATCH · DAYS 4–13</span>
-          <span style={{ fontFamily: mono, fontSize: 6, letterSpacing: '0.5px', color: '#C9A227' }}>VERDICT</span>
+          <span style={{ fontFamily: mono, fontSize: 6, letterSpacing: '0.5px', color: '#8BAE8A' }}>EXPOSURE · DAYS 1–3</span>
+          <span style={{ fontFamily: mono, fontSize: 6, letterSpacing: '0.5px', color: 'rgba(250,248,244,0.6)' }}>WASHOUT · DAYS 4–14</span>
+          <span style={{ fontFamily: mono, fontSize: 6, letterSpacing: '0.5px', color: '#C9A227' }}>VERDICT · DAY 14</span>
         </div>
         <div style={{ position: 'relative', background: 'rgba(255,255,255,0.06)', borderRadius: 9, padding: '9px 10px' }}>
-          <div style={{ fontSize: 8.5, color: 'rgba(250,248,244,0.8)', lineHeight: 1.6 }}>You ate eggs for 3 days. Now 11 clean days while your nightly check-ins watch for a reaction. Day 14, eggs get their verdict.</div>
+          <div style={{ fontSize: 8.5, color: 'rgba(250,248,244,0.8)', lineHeight: 1.6 }}>You ate dairy for 3 days. Now 11 days without it while your nightly check-ins watch for a reaction. On day 14, dairy gets its verdict.</div>
         </div>
       </div>
       <div style={{ background: '#FFFFFF', borderRadius: 16, boxShadow: '0 2px 10px rgba(56,62,48,0.09)', padding: 13, marginBottom: 9 }}>
         <div style={{ fontSize: 9, fontWeight: 600, color: '#1C1C1C', marginBottom: 8 }}>Up next</div>
-        {[['04', 'Almond'], ['05', 'Soy'], ['06', 'Tomato']].map(([n, f], i, arr) => (
+        {[['06', 'Soy']].map(([n, f], i, arr) => (
           <div key={n} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '6px 0', borderBottom: i < arr.length - 1 ? '1px solid rgba(0,0,0,0.04)' : 'none' }}>
             <span style={{ fontFamily: mono, fontSize: 8, color: '#C9C6BC', width: 13 }}>{n}</span>
             <span style={{ fontSize: 10.5, color: '#1C1C1C', fontWeight: 500 }}>{f}</span>
@@ -497,7 +505,7 @@ function ShowcaseScreen({ tab }) {
         ))}
       </div>
       <div style={{ background: '#EDF3ED', borderRadius: 11, padding: '10px 12px' }}>
-        <div style={{ fontSize: 8.5, color: '#3D5C3C', lineHeight: 1.55 }}><span style={{ fontWeight: 700 }}>3 verdicts earned so far</span> · Gluten, Wheat, and Oats are already ruled in your verdicts.</div>
+        <div style={{ fontSize: 8.5, color: '#3D5C3C', lineHeight: 1.55 }}><span style={{ fontWeight: 700 }}>4 verdicts earned so far</span> · Eggs, Oats, Coffee, and Gluten are already in your Food Map.</div>
       </div>
     </>
   )
@@ -526,9 +534,9 @@ function ShowcaseScreen({ tab }) {
         )
         return (
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            {card('DAIRY', 'On trial.', 'Day 2 of a fourteen-day trial', '#2C9D8A', '#E7F3F0', 'rgba(44,157,138,0.22)', false, true)}
-            {card('WHEAT', 'Safe.', 'No reaction across fourteen days', '#3D5C3C', '#EDF3ED', 'rgba(61,92,60,0.14)')}
-            {card('OATS', 'Safe.', 'No reaction across fourteen days', '#3D5C3C', '#EDF3ED', 'rgba(61,92,60,0.14)')}
+            {card('DAIRY', 'On trial.', 'Day 4 of a fourteen-day trial', '#3D5C3C', '#EDF3ED', 'rgba(61,92,60,0.18)', false, true)}
+            {card('EGGS', 'Safe.', 'No reaction across fourteen days', '#137663', '#E7F3F0', 'rgba(44,157,138,0.22)')}
+            {card('OATS', 'Safe.', 'No reaction across fourteen days', '#137663', '#E7F3F0', 'rgba(44,157,138,0.22)')}
             {card('COFFEE', 'Limit.', 'Mild reaction at full servings', '#C07A28', '#FBF3E4', 'rgba(192,122,40,0.16)')}
             {card('GLUTEN', 'Avoid.', 'Reacted on 2 of 3 test days', '#C0392B', '#F9EAE8', 'rgba(192,57,43,0.14)')}
             {card('SOY', 'Up next.', 'Tested after dairy', 'rgba(28,28,28,0.25)', 'transparent', 'rgba(0,0,0,0.13)', true)}
@@ -547,14 +555,14 @@ function ShowcaseScreen({ tab }) {
       <div style={{ marginBottom: 9 }}>
         <div style={{ background: '#FFFFFF', borderRadius: '14px 14px 14px 4px', boxShadow: '0 2px 10px rgba(56,62,48,0.09)', padding: '11px 12px', maxWidth: '94%' }}>
           <div style={{ fontFamily: mono, fontSize: 7, letterSpacing: '0.8px', color: '#3D5C3C', textTransform: 'uppercase', marginBottom: 5 }}>Based on your elimination list</div>
-          <div style={{ fontSize: 10.5, color: '#1C1C1C', lineHeight: 1.6, marginBottom: 8 }}>Plenty, even with gluten and chicken both out. Here's the play:</div>
-          {[['SAFE TO ORDER', '#3D5C3C', 'Grilled branzino or steak, caprese salad, risotto, polenta dishes'], ['SKIP', '#C95B5B', 'Pasta, the bread basket, anything breaded, and the chicken dishes'], ['ASK THE KITCHEN', '#C9A227', 'Whether they have gluten-free pasta, and if any sauces are thickened with flour']].map(([label, color, text], i) => (
+          <div style={{ fontSize: 10.5, color: '#1C1C1C', lineHeight: 1.6, marginBottom: 8 }}>Plenty, even with gluten and dairy both out. Here's the play:</div>
+          {[['SAFE TO ORDER', '#3D5C3C', 'Grilled branzino or steak, roasted vegetables, a green salad with oil and vinegar'], ['SKIP', '#C95B5B', 'Pasta, the bread basket, anything breaded, and cheese or cream sauces'], ['ASK THE KITCHEN', '#C9A227', 'Whether they have gluten-free pasta, and if the risotto or sauces use butter, cream, or flour']].map(([label, color, text], i) => (
             <div key={label} style={{ background: '#FAF8F4', borderRadius: 9, padding: '8px 10px', marginBottom: i < 2 ? 5 : 0 }}>
               <div style={{ fontSize: 8, fontWeight: 700, color, marginBottom: 3 }}>{label}</div>
               <div style={{ fontSize: 9.5, color: '#4A4A45', lineHeight: 1.55 }}>{text}</div>
             </div>
           ))}
-          <div style={{ fontSize: 9.5, color: '#4A4A45', lineHeight: 1.55, marginTop: 8 }}>If you want pasta specifically, most spots will do gluten-free penne with pomodoro or arrabbiata, both clean for your list.</div>
+          <div style={{ fontSize: 9.5, color: '#4A4A45', lineHeight: 1.55, marginTop: 8 }}>If you want pasta specifically, ask for gluten-free penne with pomodoro or arrabbiata and no parmesan. Both are clean for your list.</div>
         </div>
       </div>
       <div style={{ display: 'flex', gap: 6, alignItems: 'center', background: '#FFFFFF', borderRadius: 16, boxShadow: '0 2px 10px rgba(56,62,48,0.09)', padding: '6px 6px 6px 12px' }}>
@@ -659,9 +667,9 @@ export default function Marketing({ onGetStarted, onSignIn }) {
             <div>
               <div className="ey">The problem</div>
               <div className="sh">Most people suspect food.<br />Almost none ever confirm it.</div>
-              <div className="ss">Buying a test is easy. Knowing what to do with it isn’t. Without a structured process, most people eliminate a few things, feel slightly better, give up, and never get a real answer.</div>
+              <div className="ss">Buying a test is easy. Knowing what to do with it isn't. Without a structured process, most people eliminate a few things, feel slightly better, give up, and never get a real answer.</div>
             </div>
-            <div style={{ paddingTop: 34 }}>
+            <div className="prob-right">
               {[
                 ['Tests are easy to buy.', 'Following a proper elimination protocol afterward is the part almost nobody does.'],
                 ["Guessing doesn't work.", "Randomly cutting foods with no structure gives you no signal. You don't know what's helping."],
@@ -684,9 +692,9 @@ export default function Marketing({ onGetStarted, onSignIn }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '14px', marginTop: '28px' }}>
             {[
               { n: '01', t: 'Test', d: 'Complete your intake and lab test. Your results become the starting hypothesis: the suspects, not the verdict.' },
-              { n: '02', t: 'Eliminate', d: 'Eight weeks without your suspect foods, with a thirty-second check-in each night. Your symptoms settle into a clean baseline.' },
-              { n: '03', t: 'Reintroduce', d: 'Each food returns one at a time, three days on and eleven days watching, while you log how your body responds.' },
-              { n: '04', t: 'Know', d: 'Every food lands where it belongs: Safe, Limit, or Avoid. Every verdict is earned and yours to keep.' },
+              { n: '02', t: 'Eliminate', d: 'Eight weeks (56 days) without your suspect foods, with a thirty-second check-in each night and a short one each week. Your symptoms settle, so each food is later tested against a clean slate.' },
+              { n: '03', t: 'Reintroduce', d: 'Foods come back one at a time, each in its own fourteen-day trial: three days eating it, then eleven days without it while you log how your body responds.' },
+              { n: '04', t: 'Know', d: 'Every tested food gets a verdict: Safe, Limit, or Avoid. Together they make your Food Map, earned and yours to keep.' },
             // De-boxed inside the section card (Alex, 2026-11-10): open
             // typographic columns, not cards-in-a-card
             ].map((s, i) => (
@@ -697,6 +705,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
               </div>
             ))}
           </div>
+          <div className="mk-total">How long it takes depends on how many foods you test: 56 days of elimination, then fourteen days per food. With six foods, that is about 140 days, or four to five months.</div>
           <div style={{ marginTop: '22px' }}>
             <button className="btn-g" onClick={() => setTab('how')}>See the full program</button>
           </div>
@@ -724,7 +733,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
                   <ShowcaseScreen tab={showcaseTab} />
                 </div>
               </div>
-              <div style={{ marginTop: 14, minHeight: 40 }}>
+              <div style={{ marginTop: 14, minHeight: 66 }}>
                 <div style={{ fontSize: 13, color: '#7A7A72', lineHeight: 1.6, maxWidth: 290, margin: '0 auto' }}>{SHOWCASE_CAPTIONS[showcaseTab]}</div>
               </div>
             </div>
@@ -738,7 +747,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
             <div className="fmshow-copy">
               <div className="ey">The outcome</div>
               <div className="sh" style={{ marginBottom: '18px' }}>Verdicts that are actually earned.</div>
-              <div className="ss" style={{ marginBottom: '22px' }}>No food is called Safe without being tested. No food is called Avoid without a record behind it. Everything you eat, sorted by your own body into three honest rulings, and yours to keep.</div>
+              <div className="ss" style={{ marginBottom: '22px' }}>No food is called Safe without being tested. No food is called Avoid without a record behind it. Every food you test is sorted by your own body into one of three verdicts, and together they make your Food Map, yours to keep.</div>
               <div>
                 {[
                   ['Safe', 'Tested, tolerated, eat freely.', '#137663', 'rgba(44,157,138,0.09)', 'rgba(44,157,138,0.4)', 'rgba(44,157,138,0.25)'],
@@ -757,10 +766,10 @@ export default function Marketing({ onGetStarted, onSignIn }) {
               <div className="fmcard-orb" />
               <div className="fmcard-orb2" />
               <div className="fmcard-eyebrow" style={{ position: 'relative' }}>Example: a finished program</div>
-              <div className="fmcard-title">A finished <span style={{ color: '#8BAE8A' }}>map.</span></div>
+              <div className="fmcard-title">A finished <span style={{ color: '#8BAE8A' }}>Food Map.</span></div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 7, marginBottom: 16, position: 'relative' }}>
                 {[
-                  ['WHEAT', 'Safe.', '#5FD4BC', 'rgba(44,157,138,0.12)', 'rgba(44,157,138,0.3)'],
+                  ['EGGS', 'Safe.', '#5FD4BC', 'rgba(44,157,138,0.12)', 'rgba(44,157,138,0.3)'],
                   ['OATS', 'Safe.', '#5FD4BC', 'rgba(44,157,138,0.12)', 'rgba(44,157,138,0.3)'],
                   ['COFFEE', 'Limit.', '#F2C078', 'rgba(232,148,31,0.12)', 'rgba(232,148,31,0.35)'],
                   ['SOY', 'Limit.', '#F2C078', 'rgba(232,148,31,0.12)', 'rgba(232,148,31,0.35)'],
@@ -774,7 +783,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
                 ))}
               </div>
               <div className="fmcard-foot">
-                <div className="fmcard-verify" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>Example, what 140 days of testing produces</div>
+                <div className="fmcard-verify" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>Six foods tested: 56 days of elimination plus six fourteen-day trials, 140 days in all.</div>
               </div>
             </div>
           </div>
@@ -815,7 +824,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
           <div className="sh">The questions everyone asks.</div>
           <div className="faq-list" style={{ maxWidth: '660px', marginTop: '26px' }}>
             {[
-              { q: 'What’s included in the price?', a: 'Everything: your lab test, the full elimination and reintroduction protocol, nightly and weekly check-ins, pattern detection that learns your baseline, personalized insights, and your completed verdicts. One payment covers it all, there is no separate lab bill and nothing else to buy.' },
+              { q: "What's included in the price?", a: 'Everything: your lab test, the full elimination and reintroduction protocol, nightly and weekly check-ins, pattern detection that weighs your sleep and stress, personalized insights, Ask Sensify, and your completed Food Map. One payment of $399 covers it all. There is no separate lab bill and nothing else to buy.' },
               { q: 'What makes Sensify different from just buying a test?', a: 'A lab test gives you a list. Sensify runs each food through a controlled fourteen-day reintroduction trial with nightly tracking, so by the end you have real evidence, from your own body, of what it does and does not tolerate. The test finds the suspects. Sensify puts each one on trial.' },
               { q: 'How much time does it take each week?', a: 'The nightly check-in takes about thirty seconds. The weekly check-in takes about two minutes. During reintroduction you spend a few extra minutes logging symptoms. It is built to fit into normal life.' },
               { q: 'What if it turns out food is not my problem?', a: 'That is a real and valuable answer, not a failure. Some people finish the protocol and find their body tolerates everything well, which saves you from years of cutting out foods for no reason and points you toward looking elsewhere. A clean result is still an answer you can trust.' },
@@ -856,7 +865,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
         <div className="mk-hero-inner sn-rise">
           <div className="mk-tag">The complete program</div>
           <div className="mk-h1" style={{ fontSize: '46px' }}>How Sensify works.</div>
-          <div className="mk-sub" style={{ marginBottom: 0 }}>A structured system that takes you from suspecting a food to having your verdicts: a personal, evidence-based ruling on every tested food.</div>
+          <div className="mk-sub" style={{ marginBottom: 0 }}>A structured system that takes you from suspecting a food to a verdict on it: Safe, Limit, or Avoid, based on evidence from your own body. Every verdict goes into your Food Map, your personal record of what you can eat.</div>
         </div>
       </div>
 
@@ -864,7 +873,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
       <div className="mk-section alt" data-reveal>
         <div className="mk-section-inner">
           <div className="ph-head">
-            <span className="ph-badge">SETUP</span>
+            <span className="ph-badge">Setup</span>
             <div><div className="ph-name">Before the protocol begins.</div><div className="ph-time">One time</div></div>
           </div>
           <div className="spine">
@@ -878,7 +887,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
               <div className="spine-dot"></div>
               <div className="spine-tag">Step 2</div>
               <div className="spine-title">Complete your lab test</div>
-              <div className="spine-desc">Your lab test is part of the $399, so there is no separate lab bill. If you already have recent results you can use those instead.</div>
+              <div className="spine-desc">Your lab test is part of the $399, so there is no separate lab bill. It shows which foods your immune system is flagging: your suspects. If you already have recent results you can use those instead.</div>
             </div>
             <div className="spine-step">
               <div className="spine-dot"></div>
@@ -894,8 +903,8 @@ export default function Marketing({ onGetStarted, onSignIn }) {
       <div className="mk-section" data-reveal>
         <div className="mk-section-inner">
           <div className="ph-head">
-            <span className="ph-badge">ELIMINATION</span>
-            <div><div className="ph-name">Eight weeks of clean signal.</div><div className="ph-time">Months one and two</div></div>
+            <span className="ph-badge">Elimination</span>
+            <div><div className="ph-name">Eight weeks of clean signal.</div><div className="ph-time">Days 1 to 56. Your suspect foods stay off your plate the whole time.</div></div>
           </div>
           <div className="spine">
             <div className="spine-step">
@@ -914,13 +923,13 @@ export default function Marketing({ onGetStarted, onSignIn }) {
               <div className="spine-dot"></div>
               <div className="spine-tag">Always on</div>
               <div className="spine-title">Sensify learns you</div>
-              <div className="spine-desc">Behind the check-ins, a pattern engine is building your personal baseline: how often symptoms show up on clean weeks, how your sleep and stress move with how you feel. By week four it starts cross-referencing, and everything it learns is weighed when your verdicts are decided, so your sleep gets considered before a food takes the blame.</div>
+              <div className="spine-desc">Behind the check-ins, a pattern engine is learning your personal patterns: how often symptoms show up on clean weeks, how your sleep and stress move with how you feel. By week four it starts cross-referencing, and everything it learns is weighed when your verdicts are decided, so your sleep gets considered before a food takes the blame.</div>
             </div>
             <div className="spine-step">
               <div className="spine-dot"></div>
               <div className="spine-tag amber">If needed</div>
               <div className="spine-title">Support, if you hit a wall</div>
-              <div className="spine-desc">If staying on plan gets hard, you tell us what's toughest, cravings, social situations, hidden ingredients, cost, and you get specific guidance for your situation. Every case is reviewed personally, by the founder, before any plan recommendation is made.</div>
+              <div className="spine-desc">If you log three off-plan days in a row, Sensify asks what is toughest: cravings, social situations, hidden ingredients, or cost. The founder reads your answers personally and replies with specific guidance for your situation.</div>
             </div>
           </div>
         </div>
@@ -930,8 +939,8 @@ export default function Marketing({ onGetStarted, onSignIn }) {
       <div className="mk-section alt" data-reveal>
         <div className="mk-section-inner">
           <div className="ph-head">
-            <span className="ph-badge">REINTRODUCTION</span>
-            <div><div className="ph-name">Where you get your answers.</div><div className="ph-time">Months two to six</div></div>
+            <span className="ph-badge">Reintroduction</span>
+            <div><div className="ph-name">Where you get your answers.</div><div className="ph-time">From day 57, fourteen days per food. Six foods take twelve weeks.</div></div>
           </div>
           <div className="spine">
             <div className="spine-step">
@@ -944,7 +953,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
               <div className="spine-dot"></div>
               <div className="spine-tag">Fourteen days each</div>
               <div className="spine-title">Each food gets a structured fourteen-day trial</div>
-              <div className="spine-desc">Three days eating the food as you normally would, then eleven days off to let symptoms settle. This exposure and washout pattern is modeled on the clinical elimination-diet standard for isolating how a single food affects you.</div>
+              <div className="spine-desc">Exposure: three days eating the food as you normally would. Washout: the next eleven days without it, so any delayed reaction has time to show and your symptoms settle before the next food starts. Testing one food at a time, with a washout in between, is how elimination diets separate one food's effect from another's.</div>
               <div className="cyclebox">
                 <div className="cb-label">One fourteen-day trial</div>
                 <div className="cb-dots">
@@ -959,13 +968,13 @@ export default function Marketing({ onGetStarted, onSignIn }) {
               <div className="spine-dot"></div>
               <div className="spine-tag">Day 14</div>
               <div className="spine-title">Get your verdict</div>
-              <div className="spine-desc">Your nightly logs across the trial produce a verdict: Safe, Limit, or Avoid. Each one is entered in your Food Map with its fourteen-day record. No food gets labeled without real evidence from your own body.</div>
+              <div className="spine-desc">Your nightly logs across the trial produce a verdict. Safe: no reaction, eat it freely. Limit: fine in small amounts. Avoid: a confirmed trigger. Each verdict is entered in your Food Map with its fourteen-day record. No food gets labeled without real evidence from your own body.</div>
             </div>
             <div className="spine-step">
               <div className="spine-dot"></div>
               <div className="spine-tag">End of program</div>
               <div className="spine-title">Keep your Food Map</div>
-              <div className="spine-desc">By the end, every tested food is ruled on real symptom evidence. Safe, Limit, Avoid, all earned. Your Food Map is personal and yours to keep. You can continue with Maintain, which keeps your verdicts working for you every day with Ask Sensify always on hand.</div>
+              <div className="spine-desc">By the end, every tested food is ruled on real symptom evidence. Safe, Limit, Avoid, all earned. Your Food Map is personal and yours to keep. If you want, you can continue with Maintain, an optional $12.99 a month plan that keeps your verdicts working for you every day with Ask Sensify always on hand.</div>
             </div>
           </div>
         </div>
@@ -974,7 +983,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
       <div className="cta-section" data-reveal>
         <h2>Ready to start?</h2>
         <p>The complete system is $399, lab test included. Nothing else to buy.</p>
-        <button className="btn-p" onClick={onGetStarted}>Get started today</button>
+        <button className="btn-p" onClick={onGetStarted}>Start your program</button>
       </div>
       <Footer />
     </div>
@@ -1012,21 +1021,21 @@ export default function Marketing({ onGetStarted, onSignIn }) {
           </div>
 
           <div className="ey">Why the method works</div>
-          <div className="sh" style={{ fontSize: '28px', marginBottom: '8px' }}>Built on the method clinicians actually use.</div>
+          <div className="sh" style={{ fontSize: '28px', marginBottom: '8px' }}>Built on an established method.</div>
           <div className="sci-grid" style={{ marginTop: '24px' }}>
             {[
-              { title: 'Elimination and reintroduction', desc: 'The standard clinical approach for identifying food triggers, used by gastroenterologists and dietitians to separate real reactions from suspicion.', badge: null },
-              { title: 'Fourteen-day trials', desc: 'Each food is reintroduced for three days then removed for eleven. This exposure and washout pattern isolates symptom responses with enough signal to draw reliable conclusions.', badge: null },
+              { title: 'Elimination and reintroduction', desc: 'Remove the suspect foods, let symptoms settle, then bring foods back one at a time and watch what happens. It is the general approach dietitians use to separate real reactions from suspicion. Sensify follows that structure as a wellness program, not a medical service.', badge: null },
+              { title: 'Why eight weeks of elimination', desc: 'Symptoms can take a while to settle once a food is gone, and one good week can be luck. Eight weeks (56 days) gives you 56 nightly and eight weekly check-ins with every suspect food out, so your trials start from a settled, well-measured picture of how you feel without them.', badge: null },
+              { title: 'Why fourteen days per food', desc: 'Three exposure days give a reaction time to show, including a slower one. The eleven washout days that follow let you settle back down before the next food starts, so a reaction is far less likely to be blamed on the wrong food.', badge: null },
               { title: 'Nightly tracking', desc: 'Nightly check-ins give seven data points a week instead of one. That resolution makes it possible to spot patterns, like symptoms spiking the day after a slip, that weekly surveys miss entirely.', badge: null },
-              { title: 'Built on an established method', desc: 'Our elimination and reintroduction structure follows the general approach dietitians use. Sensify is a wellness program, not a medical service.', badge: 'Established method' },
             ].map((item, i) => (
               <div key={i} className="sci-card">
                 <div className="sci-icon">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3D5C3C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     {i === 0 && <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>}
-                    {i === 1 && <><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>}
-                    {i === 2 && <><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></>}
-                    {i === 3 && <><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></>}
+                    {i === 1 && <><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></>}
+                    {i === 2 && <><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>}
+                    {i === 3 && <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>}
                   </svg>
                 </div>
                 <div className="sci-t">{item.title}</div>
@@ -1040,7 +1049,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
           <div className="sci-answer">
             <div className="sci-answer-tag">What you walk away with</div>
             <div className="sci-answer-h">An answer either way.</div>
-            <div className="sci-answer-p">Most people who suspect food never get a clear answer. They cut things out, feel unsure, and second-guess forever. The protocol gives you a structured way to find out. If a food is a trigger for you, your own record will point to it. And if your body tolerates everything well, your record will show that too. One cycle gives you a strong signal from your own data, not a laboratory-grade certainty. That is not a disappointing result. It means food is not the thing holding you back, which saves you years of needless restriction and tells you where to look instead. We will never invent a problem to justify the program. The honest answer is the whole point.</div>
+            <div className="sci-answer-p">Most people who suspect food never get a clear answer. They cut things out, feel unsure, and second-guess forever. If a food is a trigger for you, your own record will point to it. If your body tolerates everything well, your record will show that too, and that is not a disappointing result: it means food is not what is holding you back, which saves you years of needless restriction and tells you where to look instead. One run of the protocol gives you a strong signal from your own data, not laboratory-grade certainty. We will never invent a problem to justify the program.</div>
           </div>
 
           {/* What happens based on your results — honest path for every outcome */}
@@ -1110,27 +1119,26 @@ export default function Marketing({ onGetStarted, onSignIn }) {
               <div className="price-tag">The complete system</div>
               <div className="price-num">$399</div>
               <div className="price-sub">One-time payment, lab test included</div>
-              <button className="btn-p" style={{ width: '100%' }} onClick={onGetStarted}>Get started today</button>
+              <button className="btn-p" style={{ width: '100%' }} onClick={onGetStarted}>Start your program</button>
               <div className="price-div"></div>
               {[
-                'Intake survey: symptoms, baseline, and food frequency',
+                'Intake survey: your symptoms, your baseline ratings, and how often you eat common foods',
                 'Your food sensitivity lab test, included',
                 'Your results read and extracted automatically',
-                'Full structured elimination and reintroduction protocol',
-                'Quick nightly check-ins right in the app',
-                'Fourteen-day reintroduction trials with clear verdicts',
-                'Ask Sensify: check any food, menu, or meal against your results',
+                'Eight-week elimination with nightly and weekly check-ins',
                 'Weekly symptom insights from your check-ins',
-                'Compliance support with human review',
-                'Every food ruled: your Food Map at completion',
-                'Structured protocol built on an established method',
+                'Fourteen-day reintroduction trials, one food at a time',
+                'A verdict for every tested food: Safe, Limit, or Avoid',
+                'Ask Sensify: check any food, menu, or meal against your results',
+                'Founder-reviewed support if staying on plan gets hard',
+                'Your completed Food Map, yours to keep',
               ].map((item, i) => (
                 <div key={i} className="price-item">
                   <div className="p-check"><CheckIcon /></div>
                   {item}
                 </div>
               ))}
-              <div className="price-note">Everything included: your lab test, the full protocol, guidance, and your completed verdicts. No hidden costs, no separate lab bill.</div>
+              <div className="price-note">Everything included: your lab test, the full protocol, guidance, and your completed Food Map. No hidden costs, no separate lab bill. The program runs 56 days of elimination plus fourteen days per food you test, about 140 days for six foods.</div>
               {/* The one optional add-on, at the decision
                   point (QA 2026-10-30 #3/#4): both already existed, but only
                   in terms.html and an in-app upsell a buyer never sees. */}
@@ -1151,7 +1159,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
         <div className="mk-hero-inner sn-rise">
           <div className="mk-tag">Questions</div>
           <div className="mk-h1" style={{ fontSize: '46px' }}>Things people ask us.</div>
-          <div className="mk-sub" style={{ marginBottom: 0 }}>Everything you might want to know before you start. Still curious about something? Reach out anytime.</div>
+          <div className="mk-sub" style={{ marginBottom: 0 }}>Everything you might want to know before you start. Still curious about something? Email <a href="mailto:alex@sensifyhealth.com" style={{ color: 'var(--forest-500)', fontWeight: 600 }}>alex@sensifyhealth.com</a> anytime.</div>
         </div>
       </div>
       <div className="mk-section alt" data-reveal>
@@ -1203,7 +1211,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
             <div style={{ fontFamily: 'Fraunces, serif', fontSize: '24px', color: '#1C1C1C', lineHeight: 1.25, fontVariationSettings: "'SOFT' 60, 'WONK' 1" }}>Every verdict we issue is the one <span style={{ color: '#3D5C3C' }}>we never got.</span></div>
             <div style={{ fontSize: '13.5px', color: '#7A7A72', lineHeight: 1.7, marginTop: '10px' }}>Sensify exists to turn a suspicion into a ruling: Safe, Limit, or Avoid, earned from your own body's evidence. No guessing. No drifting back.</div>
           </div>
-          <button className="mk-cta" onClick={onGetStarted} style={{ padding: '14px 26px', fontSize: '14px', borderRadius: '12px' }}>Start your program</button>
+          <button className="btn-p" onClick={onGetStarted} style={{ borderRadius: 'var(--r-pill)' }}>Start your program</button>
         </div>
       </div>
       <Footer />
