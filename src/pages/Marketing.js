@@ -53,6 +53,15 @@ const css = `
   @keyframes mkDrift { from { transform: translate3d(-4%, -2%, 0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.06); } }
   .mk-hero.dark .mk-hero-orb1 { position: absolute; top: -70px; left: -40px; width: 260px; height: 260px; border-radius: 50%; background: #8BAE8A; opacity: 0.12; pointer-events: none; animation: mkHeroGlow 6s ease-in-out infinite; }
   .mk-hero.dark .mk-hero-orb2 { position: absolute; bottom: -80px; right: -40px; width: 220px; height: 220px; border-radius: 50%; background: #E8941F; opacity: 0.06; pointer-events: none; }
+  .mk-hero-mark { position: relative; display: flex; justify-content: center; margin: 0 auto 18px; }
+  .mk-hero-mark svg { overflow: visible; display: block; }
+  .mkm-ripple { fill: none; stroke: #8BAE8A; stroke-width: 1.5; transform-origin: 60px 60px; opacity: 0; animation: mkmRipple 3.6s cubic-bezier(.2,.6,.3,1) infinite; }
+  .mkm-r2 { animation-delay: 1.2s; } .mkm-r3 { animation-delay: 2.4s; }
+  .mkm-dot { transform-origin: 60px 60px; animation: mkmBreathe 3.6s ease-in-out infinite; }
+  @keyframes mkmRipple { 0% { transform: scale(1.4); opacity: .55; } 100% { transform: scale(2.7); opacity: 0; } }
+  @keyframes mkmBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+  @media (prefers-reduced-motion: reduce) { .mkm-ripple, .mkm-dot { animation: none; } }
+  @media (max-width: 600px) { .mk-hero-mark svg { width: 72px; height: 72px; } .mk-hero-mark { margin-bottom: 12px; } }
   @keyframes mkHeroGlow { 0%, 100% { opacity: 0.07; } 50% { opacity: 0.14; } }
   .mk-hero-eyebrow { font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0; color: rgba(139,174,138,0.95); text-transform: none; margin-bottom: 22px; }
   .mk-price-line { font-size: 13px; color: rgba(250,248,244,0.78); margin-top: 14px; }
@@ -640,7 +649,15 @@ export default function Marketing({ onGetStarted, onSignIn }) {
         <div className="mk-hero-centered" style={{ position: 'relative' }}>
           <div className="mk-hero-orb1"></div>
           <div className="mk-hero-orb2"></div>
-          <div className="mk-hero-eyebrow sn-rise" style={{ position: 'relative' }}>Test. Eliminate. Reintroduce. Know.</div>
+          <div className="mk-hero-mark sn-rise" aria-label="Sensify" role="img">
+            <svg viewBox="0 0 120 120" width="88" height="88" aria-hidden="true">
+              <circle className="mkm-ripple" cx="60" cy="60" r="22" />
+              <circle className="mkm-ripple mkm-r2" cx="60" cy="60" r="22" />
+              <circle className="mkm-ripple mkm-r3" cx="60" cy="60" r="22" />
+              <circle cx="60" cy="60" r="34" fill="#FAF8F4" />
+              <circle className="mkm-dot" cx="60" cy="60" r="14" fill="#3D5C3C" />
+            </svg>
+          </div>
           <div className="mk-h1 centered sn-rise-2" style={{ position: 'relative' }}>Stop guessing what your body <em>can't{' '}handle.</em></div>
           <div className="mk-sub centered sn-rise-3" style={{ position: 'relative' }}>Bloating, brain fog, reflux, fatigue that keep coming back, and no way to know which food is behind them. A lab test only gives you suspects. Sensify puts each one on trial in your real life, fourteen days at a time, and rules it: Safe, Limit, or Avoid.</div>
           <div className="mk-actions centered sn-rise-4" style={{ position: 'relative' }}>
