@@ -76,7 +76,7 @@ export default function Signup({ onSuccess, onLogin, prefillEmail }) {
       <div style={s.logo}>Sensify<span style={{ color: '#3D5C3C' }}>.</span></div>
       <div className="sn-card sn-rise" style={s.card}>
         <div style={s.title}>Create your <em style={s.titleEm}>account.</em></div>
-        <div style={s.sub}>Just the basics. No medical history needed.</div>
+        <div style={s.sub}>Just the basics. Your health questions come next.</div>
         {/* No Google signup: OAuth creates an account with no payment check,
             which is the open side door QA 2026-10-21 #2 flagged. Google stays
             on Login for existing accounts; new accounts come through checkout. */}

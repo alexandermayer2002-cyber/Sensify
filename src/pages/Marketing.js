@@ -332,7 +332,7 @@ const FAQ_GROUPS = [
   {
     group: 'Getting started',
     items: [
-      { q: 'Do I need to already have a lab test?', a: 'No. A food sensitivity lab test is part of the program. You complete it from home, with no clinic visits, and once your results are in you upload them and they are read straight into your protocol. Already have recent results? You can use those instead.' },
+      { q: 'Do I need to already have a lab test?', a: 'No. A food sensitivity lab test is part of the program, and once your results are in you upload them and they are read straight into your protocol. Already have recent results? You can use those instead.' },
       { q: "What's included in the price?", a: 'Everything: your lab test, the full elimination and reintroduction protocol, daily and weekly check-ins, pattern detection that learns your baseline, personalized insights, and your completed verdicts. One payment covers it all, there is no separate lab bill and nothing else to buy. Current pricing is on the Pricing page.' },
       { q: 'How much time does it take each week?', a: 'The daily check-in takes about 30 seconds. The weekly check-in takes about 2 minutes. During reintroduction cycles you spend a few extra minutes logging symptoms. It is built to fit into normal life.' },
     ],
@@ -343,7 +343,7 @@ const FAQ_GROUPS = [
       { q: 'What makes Sensify different from just buying a test?', a: 'A lab test gives you a list. Sensify runs each food through a controlled 14-day reintroduction cycle with daily tracking, so by the end you have real evidence, from your own body, of what it does and does not tolerate. The test finds the suspects. Sensify puts each one on trial.' },
       { q: 'How do the daily check-ins work?', a: 'Each day you log a quick snapshot: sleep, stress, hydration, whether you stayed on plan, and anything your body did that day. About 30 seconds. Every entry feeds a system that learns your patterns, cross-references your symptoms against your sleep and stress, and weighs all of it when your verdicts are decided.' },
       { q: 'Does Sensify actually analyze my data?', a: 'Yes, and it shows its work. Sensify learns your personal baseline during elimination, spots when a bad week lines up with bad sleep or high stress rather than food, and brings that context into every verdict, so your sleep gets weighed before a food takes the blame. No standalone lab test can do any of that.' },
-      { q: "What if I don't see improvement during elimination?", a: 'Your symptom trends are monitored every week and flagged when improvement is not occurring. We look at compliance, hidden ingredients, and stress, and every flagged case is reviewed personally before any plan changes are suggested.' },
+      { q: "What if I don't see improvement during elimination?", a: 'Your symptom trends are monitored every week and flagged when improvement is not occurring. We look at compliance, hidden ingredients, and stress. Nothing about your plan changes without a reason shown to you.' },
       { q: 'Do I have to finish the whole protocol?', a: 'The full value comes from completing the protocol, since the reintroduction phase is where your verdicts are earned. You can stop anytime, but your verdicts are only complete once each food has been tested. We designed the program to keep each step light so finishing feels doable.' },
       { q: 'What happens when I finish?', a: 'You receive your completed verdicts, yours to keep. You can also continue with Maintain, an optional monthly plan that keeps your verdicts working for you every day, with Ask Sensify on hand to check any food, menu, or meal against your results whenever you need it. Maintain pricing is on the Pricing page.' },
     ],
@@ -511,7 +511,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
           <div className="sh">Four steps to an answer.</div>
           <div className="mk-steps">
             {[
-              ['First', 'Test', 'Complete your intake and at-home lab test. Your results become the starting hypothesis: the suspects, not the verdict.'],
+              ['First', 'Test', 'Complete your intake and lab test. Your results become the starting hypothesis: the suspects, not the verdict.'],
               ['Then', 'Eliminate', 'Eight weeks without your suspect foods, with a thirty-second check-in each night. Your symptoms settle into a clean baseline.'],
               ['Next', 'Reintroduce', 'Each food returns one at a time, three days on and eleven days watching, while you log how your body responds.'],
               ['Finally', 'Know', 'Every food lands where it belongs: Safe, Limit, or Avoid. Every verdict is earned and yours to keep.'],
@@ -594,14 +594,14 @@ export default function Marketing({ onGetStarted, onSignIn }) {
             </div>
             <div style={{ display: 'grid', gap: 8, margin: '20px 0 16px' }}>
               {[
-                'Food sensitivity lab test, done from home',
+                'Food sensitivity lab test, included',
                 'The full elimination and reintroduction protocol',
                 'Nightly and weekly check-ins with personalized insights',
                 'Guided single-food trials with honest verdicts',
                 'Your completed Food Map, yours to keep',
               ].map(it => <div key={it} className="price-item"><div className="p-check"><CheckIcon /></div>{it}</div>)}
             </div>
-            <div style={{ fontSize: 14.5, color: '#434B44', lineHeight: 1.6, marginBottom: 18 }}>A lab test alone costs $150 to $300 and only hands you suspects. Sensify is the months of structure that turn them into answers, at about thirty seconds a night.</div>
+            <div style={{ fontSize: 14.5, color: '#434B44', lineHeight: 1.6, marginBottom: 18 }}>A lab test alone only hands you suspects. Sensify is the months of structure that turn them into answers, at about thirty seconds a night.</div>
             <button className="btn-p" style={{ width: '100%' }} onClick={onGetStarted}>Start your program</button>
             <div style={{ fontSize: 13, color: '#737B73', marginTop: 10, textAlign: 'center' }}>Optional after your program: Maintain, $12.99 a month, never required.</div>
           </div>
@@ -615,7 +615,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
               { q: 'What makes Sensify different from just buying a test?', a: 'A lab test gives you a list. Sensify runs each food through a controlled fourteen-day reintroduction trial with nightly tracking, so by the end you have real evidence, from your own body, of what it does and does not tolerate. The test finds the suspects. Sensify puts each one on trial.' },
               { q: 'How much time does it take each week?', a: 'The nightly check-in takes about thirty seconds. The weekly check-in takes about two minutes. During reintroduction you spend a few extra minutes logging symptoms. It is built to fit into normal life.' },
               { q: 'What if it turns out food is not my problem?', a: 'That is a real and valuable answer, not a failure. Some people finish the protocol and find their body tolerates everything well, which saves you from years of cutting out foods for no reason and points you toward looking elsewhere. A clean result is still an answer you can trust.' },
-              { q: 'Do I need to already have a lab test?', a: 'No. A food sensitivity lab test is part of the program. You complete it from home, no clinic visits, then upload your results and they are read straight into your protocol. Already have recent results? You can use those instead.' },
+              { q: 'Do I need to already have a lab test?', a: 'No. A food sensitivity lab test is part of the program. Once your results are in, upload them and they are read straight into your protocol. Already have recent results? You can use those instead.' },
               { q: 'Is it safe to cut several foods for eight weeks?', a: 'For most healthy adults, yes, with ordinary care: the protocol removes specific suspect foods, not whole food groups blindly, and nothing stops you from covering the same nutrients from other sources. That said, this is exactly the question to bring to your doctor or dietitian first if you are pregnant or breastfeeding, underweight, managing a medical condition, or have a history of disordered eating. Sensify is a wellness program, not medical care, and it should never override professional advice.' },
             ].map((f, i) => {
               const isOpen = homeFaq === i
@@ -648,7 +648,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
           <div className="ph-head"><div className="ph-name">Setup. Before the protocol begins.</div><div className="ph-time">One time</div></div>
           <div className="spine">
             <div className="spine-step"><div className="spine-tag">Step one</div><div><div className="spine-title">Complete your intake survey</div><div className="spine-desc">Tell us about your symptoms and rate your baseline severity on a one to ten scale. This becomes the comparison point for every improvement throughout your program. You also tell us how often you eat common foods, so we know your habits before your lab results even arrive.</div></div></div>
-            <div className="spine-step"><div className="spine-tag">Step two</div><div><div className="spine-title">Complete your lab test from home</div><div className="spine-desc">Your lab test is part of the $399, so there is no separate lab bill. You complete it from home, with no clinic visits, and if you already have recent results you can use those instead.</div></div></div>
+            <div className="spine-step"><div className="spine-tag">Step two</div><div><div className="spine-title">Complete your lab test</div><div className="spine-desc">Your lab test is part of the $399, so there is no separate lab bill. If you already have recent results you can use those instead.</div></div></div>
             <div className="spine-step"><div className="spine-tag">Step three</div><div><div className="spine-title">Upload your results, read in seconds</div><div className="spine-desc">Upload your lab PDF, take a photo, or enter results by hand. Every flagged food is extracted and sorted as high, moderate, or low, then cross-referenced with your eating habits to build your elimination list. You review and confirm before anything starts.</div></div></div>
           </div>
         </div>
@@ -727,7 +727,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
           </div>
 
           <div className="sci-disclaimers">
-            <div><div className="sci-disc-t">Human review for plan changes</div><div className="sci-disc-d">Insights are generated automatically, but any recommendation to change your protocol is personally reviewed first. No automated plan decisions that bypass human judgment.</div></div>
+            <div><div className="sci-disc-t">Plan changes are rule-based</div><div className="sci-disc-d">Insights are generated automatically from your own logs, and your protocol only changes through the steps of the program. Sensify does not diagnose or replace medical advice.</div></div>
             <div><div className="sci-disc-t">A wellness program, not a diagnosis</div><div className="sci-disc-d">Sensify is an educational wellness tool. It does not diagnose, treat, or cure any condition. Always consult a healthcare provider for serious or concerning symptoms.</div></div>
           </div>
         </div>
@@ -752,7 +752,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
             <div style={{ height: 1, background: 'rgba(21,30,24,.08)', margin: '24px 0' }} />
             {[
               'Intake survey: symptoms, baseline, and food frequency',
-              'Your food sensitivity lab test, completed from home',
+              'Your food sensitivity lab test, included',
               'Your results read and extracted automatically',
               'Full structured elimination and reintroduction protocol',
               'Quick nightly check-ins right in the app',
