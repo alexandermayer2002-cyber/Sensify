@@ -16,6 +16,13 @@ have closed some of these; night one must re-test every item rather than trust t
 
 ## OPEN
 
+**New 2026-12-10 (Critic, demo mode review):**
+| id | found | area | sev | finding | fix | probe | status |
+|---|---|---|---|---|---|---|---|
+| DM1 | 12-10 | signup/cost | MED | demo-signup.js has no rate limit or per-link cap: anyone holding the ?demo code can mint unlimited confirmed free accounts (email_confirm:true, any email, incl. other people's), each able to use AI functions | [ALEX] cap sign-ups per day or per code, rotate DEMO_CODE_SHA256 when a link leaks, check AI functions are not open to $0 accounts | - | OPEN (2026-12-10) |
+| DM2 | 12-10 | signup | LOW | demo-signup.js: profiles upsert result ignored; failure silent (account without profile row) | check error, return 500 or retry | - | OPEN (2026-12-10) |
+| DM3 | 12-10 | home | LOW | Dashboard.js:2016 hides lab/intake card on !isDemo(); demo state lives in localStorage, so a demo user on a new device or cleared storage sees a different dashboard | key on profile/lab tag, not localStorage | - | OPEN (2026-12-10) |
+
 **Live session 2026-12-09, demo sign-up fix (live main.a87663a6):** Alex hit 'Database error saving new user' on a demo sign-up. Cause: PAYMENT_GATE_MIGRATION trigger refuses auth.users inserts with no paid_sessions row; the earlier demo walk used a +qa email, which the trigger exempts, so it missed this (and the earlier ledger note 'sign-up was never server-gated' was WRONG). Fix: demo link is now ?demo=<code>; netlify/functions/demo-signup.js checks sha256(code) and inserts a $0 'demo_' paid_sessions row before signUp. Live: wrong code 403, right code 200, UI sign-up via the demo link reached 'Account created! Check your email'. Bare ?demo no longer enables demo. Not provable with test emails (exempt from the trigger): first real non-test demo sign-up is the true check.
 
 **Live session 2026-12-09, demo mode (07ee481, live main.6cf72957):** ?demo link (utils/demo.js, localStorage) hides all prices, drops the Pricing tab, routes Get started to account creation instead of Stripe, and offers 'I don't have lab results' at the lab step (lab row user_name tagged '(demo, no lab results)'; Alex assigns the common track in admin). /about hidden from nav (ff046cd). Verified live: public CTA still 'Get started, $399' to Stripe; demo CTA 'Try the demo' to sign-up, no '$' on page; robot walk qa<ts>demo completed signup, intake, no-lab submit, and saw 'Your plan is ready. Start with the usual suspects.' Note for the critic: demo is client-side only, and Supabase sign-up was never server-gated by payment.
