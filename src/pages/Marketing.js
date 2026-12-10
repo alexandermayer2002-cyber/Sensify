@@ -592,7 +592,7 @@ function ShowcaseScreen({ tab }) {
 
 export default function Marketing({ onGetStarted, onSignIn }) {
   // X18: /science, /faq, /pricing, /how-it-works, /about open the matching tab; the URL follows the tab.
-  const PATH_TAB = { '/how-it-works': 'how', '/how': 'how', '/science': 'science', '/pricing': 'pricing', '/faq': 'faq', '/about': 'about' }
+  const PATH_TAB = { '/how-it-works': 'how', '/how': 'how', '/science': 'science', '/pricing': 'pricing', '/faq': 'faq' }
   const TAB_PATH = { how: '/how-it-works', science: '/science', pricing: '/pricing', faq: '/faq', about: '/about', home: '/' }
   const [tab, setTabState] = useState(() => {
     try { return PATH_TAB[window.location.pathname.replace(/\/+$/, '')] || 'home' } catch (e) { return 'home' }
@@ -604,7 +604,8 @@ export default function Marketing({ onGetStarted, onSignIn }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [homeFaq, setHomeFaq] = useState(null)
 
-  const tabs = ['home', 'how', 'science', 'pricing', 'faq', 'about']
+  // About is hidden for now (Alex, 2026-12-09): add 'about' back here and to PATH_TAB to show it again. The page code below is kept.
+  const tabs = ['home', 'how', 'science', 'pricing', 'faq']
   const tabLabel = t => t === 'home' ? 'Home' : t === 'how' ? 'How it works' : t === 'faq' ? 'FAQ' : t.charAt(0).toUpperCase() + t.slice(1)
 
   const Nav = () => (
