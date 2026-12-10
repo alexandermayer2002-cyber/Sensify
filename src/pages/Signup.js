@@ -41,15 +41,15 @@ export default function Signup({ onSuccess, onLogin, prefillEmail }) {
     }
     setLoading(true)
     setError('')
-    // Demo link: the database only accepts emails with a purchase on record,
-    // so register this email as a demo first (netlify/functions/demo-signup.js).
+    // Demo link: the database only accepts emails with a purchase on record, so
+    // the demo function records the email and creates the account (netlify/functions/demo-signup.js).
     if (isDemo() && !prefillEmail) {
       let ok = false, msg = ''
       try {
         const res = await fetch('/.netlify/functions/demo-signup', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email.trim(), code: getDemoCode() }),
+          body: JSON.stringify({ email: email.trim(), code: getDemoCode(), password, full_name: name }),
         })
         const out = await res.json().catch(() => ({}))
         ok = res.ok && out.ok
@@ -60,6 +60,16 @@ export default function Signup({ onSuccess, onLogin, prefillEmail }) {
         setLoading(false)
         return
       }
+      // The demo account is created already confirmed (no confirmation email,
+      // which Supabase rate-limits), so sign straight in.
+      const { error: sErr } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
+      if (sErr) {
+        setSuccess('Your demo account is ready. Sign in with the email and password you just chose.')
+      } else {
+        onSuccess()
+      }
+      setLoading(false)
+      return
     }
     const { data, error } = await supabase.auth.signUp({
       email,

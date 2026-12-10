@@ -23,8 +23,12 @@ exports.handler = async (event) => {
   try { body = JSON.parse(event.body || '{}') } catch (e) {}
   const email = String(body.email || '').trim().toLowerCase()
   const code = String(body.code || '').trim()
+  const password = String(body.password || '')
+  const full_name = String(body.full_name || '').trim().slice(0, 80)
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return json(400, { ok: false, error: 'Please enter a valid email.' })
+
+  if (password.length < 8) return json(400, { ok: false, error: 'Please use a password of at least 8 characters.' })
 
   const want = (process.env.DEMO_CODE_SHA256 || DEFAULT_HASH).toLowerCase()
   const got = crypto.createHash('sha256').update(code).digest('hex')
@@ -40,6 +44,13 @@ exports.handler = async (event) => {
       const { error: e2 } = await supabase.from('paid_sessions').insert({ session_id: 'demo_' + crypto.randomUUID(), email, amount: 0 })
       if (e2) throw e2
     }
+    const { data, error: e3 } = await supabase.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { full_name } })
+    if (e3) {
+      if (/already|registered|exists/i.test(e3.message)) return json(409, { ok: false, error: 'An account with this email already exists. Sign in instead.' })
+      throw e3
+    }
+    // Same bare profile row Signup.js writes; intake upserts it again later.
+    await supabase.from('profiles').upsert({ id: data.user.id, full_name, email, program_phase: 'awaiting_results', created_at: new Date().toISOString() })
     return json(200, { ok: true })
   } catch (e) {
     console.error('demo-signup failed:', e.message)
