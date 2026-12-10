@@ -29,18 +29,19 @@ order by created_at;
 
 
 -- ---------- STEP 2: DELETE (irreversible) ----------
--- Clears every public table that has a user_id column, then profiles,
--- then the test emails' paid_sessions rows, then the auth users.
-begin;
-
-create temp table _doomed on commit drop as
-select id, email from auth.users
-where email ~* '^alexandermayer2002\+(fable|qa|robot)[^@]*@gmail\.com$'
-  and created_at < now() - interval '3 days';
-
+-- One DO block = one statement, all-or-nothing. (The first version used a temp
+-- table; the Supabase SQL editor runs statements separately, so it failed with
+-- 'relation "_doomed" does not exist' and deleted nothing.)
 do $$
-declare t record;
+declare ids uuid[]; emails text[]; t record;
 begin
+  select array_agg(id), array_agg(lower(email)) into ids, emails
+  from auth.users
+  where email ~* '^alexandermayer2002\+(fable|qa|robot)[^@]*@gmail\.com$'
+    and created_at < now() - interval '3 days';
+
+  if ids is null then return; end if;
+
   for t in
     select c.table_name
     from information_schema.columns c
@@ -48,13 +49,12 @@ begin
       on tb.table_schema = c.table_schema and tb.table_name = c.table_name and tb.table_type = 'BASE TABLE'
     where c.table_schema = 'public' and c.column_name = 'user_id'
   loop
-    execute format('delete from public.%I where user_id in (select id from _doomed)', t.table_name);
+    execute format('delete from public.%I where user_id = any($1)', t.table_name) using ids;
   end loop;
+
+  delete from public.profiles      where id = any(ids);
+  delete from public.paid_sessions where lower(email) = any(emails);
+  delete from auth.users           where id = any(ids);
 end $$;
 
-delete from public.profiles      where id in (select id from _doomed);
-delete from public.paid_sessions where lower(email) in (select lower(email) from _doomed);
-delete from auth.users           where id in (select id from _doomed);
-
-select count(*) as deleted_accounts from _doomed;
-commit;
+-- Then re-run STEP 1: test_accounts_to_delete should be 0.
