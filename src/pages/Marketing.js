@@ -1,3 +1,4 @@
+import { isDemo } from '../utils/demo'
 import React, { useState } from 'react'
 
 const css = `
@@ -332,6 +333,18 @@ const FAQ_GROUPS = [
   },
 ]
 
+
+// ---- Demo mode copy (see utils/demo.js): no prices, lab results optional.
+const DEMO_FAQ = {
+  'Do I need to already have a lab test?': 'No. If you have recent food sensitivity results, upload them and they are read straight into your protocol. If you do not, you can still try the demo: say so at the lab step and we will start you on common trigger foods instead.',
+}
+const demoText = t => typeof t !== 'string' ? t : t
+  .replace(/One payment of \$399 covers it all\.[^.]*\./g, 'During the demo there is nothing to pay.')
+  .replace(/\$12\.99 a month/g, 'monthly')
+const demoFaq = list => !isDemo() ? list : list
+  .filter(f => !/included in the price/i.test(f.q))
+  .map(f => ({ ...f, a: DEMO_FAQ[f.q] || demoText(f.a) }))
+
 function Faq() {
   const [open, setOpen] = useState('0-0')
   return (
@@ -340,7 +353,7 @@ function Faq() {
         <div key={gi} className="faq-group">
           <div className="faq-group-label">{grp.group}</div>
           <div className="faq-list">
-            {grp.items.map((f, i) => {
+            {demoFaq(grp.items).map((f, i) => {
               const key = `${gi}-${i}`
               const isOpen = open === key
               return (
@@ -595,7 +608,10 @@ export default function Marketing({ onGetStarted, onSignIn }) {
   const PATH_TAB = { '/how-it-works': 'how', '/how': 'how', '/science': 'science', '/pricing': 'pricing', '/faq': 'faq' }
   const TAB_PATH = { how: '/how-it-works', science: '/science', pricing: '/pricing', faq: '/faq', about: '/about', home: '/' }
   const [tab, setTabState] = useState(() => {
-    try { return PATH_TAB[window.location.pathname.replace(/\/+$/, '')] || 'home' } catch (e) { return 'home' }
+    try {
+      const t = PATH_TAB[window.location.pathname.replace(/\/+$/, '')] || 'home'
+      return t === 'pricing' && isDemo() ? 'home' : t
+    } catch (e) { return 'home' }
   })
   const setTab = t => {
     setTabState(t)
@@ -605,7 +621,8 @@ export default function Marketing({ onGetStarted, onSignIn }) {
   const [homeFaq, setHomeFaq] = useState(null)
 
   // About is hidden for now (Alex, 2026-12-09): add 'about' back here and to PATH_TAB to show it again. The page code below is kept.
-  const tabs = ['home', 'how', 'science', 'pricing', 'faq']
+  const demo = isDemo()
+  const tabs = demo ? ['home', 'how', 'science', 'faq'] : ['home', 'how', 'science', 'pricing', 'faq']
   const tabLabel = t => t === 'home' ? 'Home' : t === 'how' ? 'How it works' : t === 'faq' ? 'FAQ' : t.charAt(0).toUpperCase() + t.slice(1)
 
   const Nav = () => (
@@ -623,7 +640,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
         <button className="mk-signin" onClick={onSignIn}>Sign in</button>
         {/* Price shown before Stripe sees you (QA 2026-11-06 First-Timer #1):
             the nav CTA used to land on a $399 checkout with no warning. */}
-        <button className="mk-cta" onClick={onGetStarted}>Get started, $399</button>
+        <button className="mk-cta" onClick={onGetStarted}>{demo ? 'Try the demo' : 'Get started, $399'}</button>
       </div>
       {menuOpen && (
         <div className="mk-nav-panel">
@@ -680,7 +697,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
             <button className="btn-p" onClick={onGetStarted}>Start your program</button>
             <button className="btn-g" onClick={() => setTab('how')}>See how it works</button>
           </div>
-          <div className="mk-price-line sn-rise-4" style={{ position: 'relative' }}>$399, lab test included, one payment</div>
+          <div className="mk-price-line sn-rise-4" style={{ position: 'relative' }}>{demo ? 'Free demo access. No payment, no card.' : '$399, lab test included, one payment'}</div>
           <div className="sn-rise-4" style={{ position: 'relative', fontSize: '12.5px', color: 'rgba(250,248,244,0.72)', marginTop: '7px', lineHeight: 1.6, maxWidth: 520, marginLeft: 'auto', marginRight: 'auto' }}>Lab test, elimination protocol, nightly and weekly check-ins, personalized insights, guided reintroductions, Ask Sensify, and your final verdicts.</div>
         </div>
       </div>
@@ -716,7 +733,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
           <div className="sh">Four steps to an answer.</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '14px', marginTop: '28px' }}>
             {[
-              { n: '01', t: 'Test', d: 'Complete your intake and lab test. Your results become the starting hypothesis: the suspects, not the verdict.' },
+              { n: '01', t: 'Test', d: demo ? 'Complete your intake and add lab results if you have them. They become the starting hypothesis: the suspects, not the verdict.' : 'Complete your intake and lab test. Your results become the starting hypothesis: the suspects, not the verdict.' },
               { n: '02', t: 'Eliminate', d: 'Eight weeks (56 days) without your suspect foods, with a thirty-second check-in each night and a short one each week. Your symptoms settle, so each food is later tested against a clean slate.' },
               { n: '03', t: 'Reintroduce', d: 'Foods come back one at a time, each in its own fourteen-day trial: three days eating it, then eleven days without it while you log how your body responds.' },
               { n: '04', t: 'Know', d: 'Every tested food gets a verdict: Safe, Limit, or Avoid. Together they make your Food Map, earned and yours to keep.' },
@@ -817,7 +834,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
 
       {/* ===== THE PRICE — where desire peaks, the ask now lives
              (teardown #4/#5/#6, approved by Alex 2026-11-10) ===== */}
-      <div className="mk-section sage" data-reveal>
+      {!demo && <div className="mk-section sage" data-reveal>
         <div className="mk-section-inner" style={{ maxWidth: 640 }}>
           <div className="ey">The price</div>
           <div className="sh">One payment. The whole answer.</div>
@@ -842,20 +859,20 @@ export default function Marketing({ onGetStarted, onSignIn }) {
             <div style={{ fontSize: 11.5, color: '#A8A69E', marginTop: 10, textAlign: 'center' }}>Optional after your program: Maintain, $12.99 a month, never required.</div>
           </div>
         </div>
-      </div>
+      </div>}
       <div className="mk-section cream" data-reveal>
         <div className="mk-section-inner">
           <div className="ey">Before you start</div>
           <div className="sh">The questions everyone asks.</div>
           <div className="faq-list" style={{ maxWidth: '660px', marginTop: '26px' }}>
-            {[
+            {demoFaq([
               { q: "What's included in the price?", a: 'Everything: your lab test, the full elimination and reintroduction protocol, nightly and weekly check-ins, pattern detection that weighs your sleep and stress, personalized insights, Ask Sensify, and your completed Food Map. One payment of $399 covers it all. There is no separate lab bill and nothing else to buy.' },
               { q: 'What makes Sensify different from just buying a test?', a: 'A lab test gives you a list. Sensify runs each food through a controlled fourteen-day reintroduction trial with nightly tracking, so by the end you have real evidence, from your own body, of what it does and does not tolerate. The test finds the suspects. Sensify puts each one on trial.' },
               { q: 'How much time does it take each week?', a: 'The nightly check-in takes about thirty seconds. The weekly check-in takes about two minutes. During reintroduction you spend a few extra minutes logging symptoms. It is built to fit into normal life.' },
               { q: 'What if it turns out food is not my problem?', a: 'That is a real and valuable answer, not a failure. Some people finish the protocol and find their body tolerates everything well, which saves you from years of cutting out foods for no reason and points you toward looking elsewhere. A clean result is still an answer you can trust.' },
               { q: 'Do I need to already have a lab test?', a: 'No. A food sensitivity lab test is part of the program. Once your results are in, upload them and they are read straight into your protocol. Already have recent results? You can use those instead.' },
               { q: 'Is it safe to cut several foods for eight weeks?', a: 'For most healthy adults, yes, with ordinary care: the protocol removes specific suspect foods, not whole food groups blindly, and nothing stops you from covering the same nutrients from other sources. That said, this is exactly the question to bring to your doctor or dietitian first if you are pregnant or breastfeeding, underweight, managing a medical condition, or have a history of disordered eating. Sensify is a wellness program, not medical care, and it should never override professional advice.' },
-            ].map((f, i) => {
+            ]).map((f, i) => {
               const isOpen = homeFaq === i
               return (
                 <div key={i} className={`faq-item${isOpen ? ' open' : ''}`} onClick={() => setHomeFaq(isOpen ? null : i)}>
@@ -875,7 +892,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
           founder note went with it; resurrect from git history if wanted. */}
       <div className="cta-section" data-reveal>
         <h2>Stop guessing.<br />Start knowing.</h2>
-        <p>A lab test alone hands you a guess. Sensify includes the lab <em style={{ fontStyle: 'normal', fontWeight: 600 }}>and</em> the months of structure that turn it into an answer. One price, nothing else to buy.</p>
+        {demo ? <p>A lab test alone hands you a guess. Sensify is the months of structure that turn it into an answer. Try it free while the demo is open.</p> : <p>A lab test alone hands you a guess. Sensify includes the lab <em style={{ fontStyle: 'normal', fontWeight: 600 }}>and</em> the months of structure that turn it into an answer. One price, nothing else to buy.</p>}
         <button className="btn-p" onClick={onGetStarted}>Start your program</button>
       </div>
       <Footer />
@@ -912,7 +929,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
               <div className="spine-dot"></div>
               <div className="spine-tag">Step 2</div>
               <div className="spine-title">Complete your lab test</div>
-              <div className="spine-desc">Your lab test is part of the $399, so there is no separate lab bill. It shows which foods your immune system is flagging: your suspects. If you already have recent results you can use those instead.</div>
+              <div className="spine-desc">{demo ? 'Upload recent food sensitivity results if you have them. No results? You can still try the demo and start with common trigger foods. ' : 'Your lab test is part of the $399, so there is no separate lab bill. '}It shows which foods your immune system is flagging: your suspects. If you already have recent results you can use those instead.</div>
             </div>
             <div className="spine-step">
               <div className="spine-dot"></div>
@@ -999,7 +1016,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
               <div className="spine-dot"></div>
               <div className="spine-tag">End of program</div>
               <div className="spine-title">Keep your Food Map</div>
-              <div className="spine-desc">By the end, every tested food is ruled on real symptom evidence. Safe, Limit, Avoid, all earned. Your Food Map is personal and yours to keep. If you want, you can continue with Maintain, an optional $12.99 a month plan that keeps your verdicts working for you every day with Ask Sensify always on hand.</div>
+              <div className="spine-desc">By the end, every tested food is ruled on real symptom evidence. Safe, Limit, Avoid, all earned. Your Food Map is personal and yours to keep. If you want, you can continue with Maintain, an optional {demo ? 'monthly' : '$12.99 a month'} plan that keeps your verdicts working for you every day with Ask Sensify always on hand.</div>
             </div>
           </div>
         </div>
@@ -1007,7 +1024,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
 
       <div className="cta-section" data-reveal>
         <h2>Ready to start?</h2>
-        <p>The complete system is $399, lab test included. Nothing else to buy.</p>
+        <p>{demo ? 'Try the complete system free while the demo is open. Lab results are optional.' : 'The complete system is $399, lab test included. Nothing else to buy.'}</p>
         <button className="btn-p" onClick={onGetStarted}>Start your program</button>
       </div>
       <Footer />
@@ -1192,7 +1209,7 @@ export default function Marketing({ onGetStarted, onSignIn }) {
       </div>
       <div className="cta-section" data-reveal>
         <h2>Stop guessing.<br />Start knowing.</h2>
-        <p>One program, one price. The test, the protocol, and the answers it earns.</p>
+        <p>{demo ? 'Try the whole program free. The protocol, and the answers it earns.' : 'One program, one price. The test, the protocol, and the answers it earns.'}</p>
         <button className="btn-p" onClick={onGetStarted}>Start your program</button>
       </div>
       <Footer />

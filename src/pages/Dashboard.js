@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { isDemo } from '../utils/demo'
 import { supabase } from '../supabase'
 import LabResults from './LabResults'
 import IntakeSurvey from './IntakeSurvey'
@@ -1710,7 +1711,7 @@ export default function Dashboard({ session, onLogout, isAdmin, onAdmin }) {
                   : showSlipupCard ? "We logged a slip-up today. Tell us what happened."
                   : showLabCard ? 'Your intake is complete. Upload your lab results to begin.'
                   : showPendingLabCard ? 'Your results are under review.'
-                  : needsCommonDecision ? 'Your results are in. Choose your path.'
+                  : needsCommonDecision ? (/\(demo, no lab results\)$/.test(labResult?.user_name || '') ? 'Your plan is ready. Choose your path.' : 'Your results are in. Choose your path.')
                   : isTracking ? "You're tracking. Log how today goes."
                   : (profile?.protocol_start_date && currentDay < 1) ? "You're set. Day 1 begins tomorrow."
                   : cleanDays > 0 ? `${cleanDays} clean day${cleanDays !== 1 ? 's' : ''} on the record. Keep going.`
@@ -1725,6 +1726,7 @@ export default function Dashboard({ session, onLogout, isAdmin, onAdmin }) {
                 session={session}
                 profile={profile}
                 flaggedCount={labResult?.foods?.length || 0}
+                noLab={/\(demo, no lab results\)$/.test(labResult?.user_name || '')}
                 onDecided={loadData}
               />
             )}
@@ -2011,7 +2013,7 @@ export default function Dashboard({ session, onLogout, isAdmin, onAdmin }) {
             )}
 
             {/* I TOOK THE TEST. persistent pleasant card until clicked (finding #14) */}
-            {!labResult && !normalizeMilestones(profile?.shown_milestones).test_taken && (showIntakeCard || showLabCard || showPendingLabCard) && (
+            {!isDemo() && !labResult && !normalizeMilestones(profile?.shown_milestones).test_taken && (showIntakeCard || showLabCard || showPendingLabCard) && (
               <div className="sn-card sn-rise-2" style={{ background: 'linear-gradient(135deg, rgba(139,174,138,0.12), rgba(139,174,138,0.04)), var(--paper)', marginTop: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
                 <div style={{ flex: 1, minWidth: 200 }}>
                   <div className="sn-micro" style={{ marginBottom: 6 }}>Your lab test</div>

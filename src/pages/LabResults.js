@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { supabase } from '../supabase'
 import { isTestAccount, autoApproveTestLab } from '../utils/testMode'
+import { isDemo } from '../utils/demo'
 import { aiCall } from '../utils/aiClient'
 
 const PAGE_CSS = `
@@ -125,6 +126,8 @@ export default function LabResults({ session, onComplete, onBack }) {
   const [customFoods, setCustomFoods] = useState([])
   const [saving, setSaving] = useState(false)
   const [noSensitivities, setNoSensitivities] = useState(false)
+  // Demo mode: continue without any lab results (Alex, 2026-12-09).
+  const [noLab, setNoLab] = useState(false)
   const fileRef = useRef()
   const cameraRef = useRef()
 
@@ -282,15 +285,15 @@ Rules:
   const [uploadFailed, setUploadFailed] = useState(false)
   const handleSave = async (skipFile = false) => {
     // Manual entry gets a review gate: first press shows the read-back, second confirms (finding #16)
-    if (method === 'manual' && !reviewing) {
+    if (method === 'manual' && !reviewing && !noLab) {
       const list = getManualFoodsAsArray()
       if ((list && list.length > 0) || noSensitivities) { setReviewing(true); setError(''); return }
     }
     setSaving(true)
-    const foods = method === 'manual' ? getManualFoodsAsArray() : extractedFoods
+    const foods = noLab ? [] : method === 'manual' ? getManualFoodsAsArray() : extractedFoods
 
     if (!foods || foods.length === 0) {
-      if (!noSensitivities) {
+      if (!noSensitivities && !noLab) {
         setError('Please add at least one flagged food, or select "My report shows no sensitivities" below.')
         setSaving(false)
         return
@@ -301,7 +304,7 @@ Rules:
     // Manual entry never carries a file (QA 2026-11-02 #3: a stale abandoned
     // upload used to block manual submits with copy about a file the user
     // never meant to send).
-    if (uploadedFile && !skipFile && method !== 'manual') {
+    if (uploadedFile && !skipFile && method !== 'manual' && !noLab) {
       const fileExt = uploadedFile.name?.split('.').pop() || 'jpg'
       const fileName = `${session.user.id}-${Date.now()}.${fileExt}`
       const { data: storageData, error: storageError } = await supabase.storage
@@ -349,7 +352,8 @@ Rules:
 
     const { error } = await supabase.from('lab_results').upsert({
       user_id: session.user.id,
-      user_name: session.user.user_metadata?.full_name || session.user.email,
+      // Demo no-lab submissions are tagged so they stand out in the admin review list.
+      user_name: (session.user.user_metadata?.full_name || session.user.email) + (noLab ? ' (demo, no lab results)' : ''),
       foods,
       file_path,
       submitted_at: new Date().toISOString(),
@@ -424,6 +428,25 @@ Rules:
     </button>
   )
 
+  if (noLab) return (
+    <div style={s.wrap}>
+      <style>{PAGE_CSS}</style>
+      <div style={s.topBar}>
+        <button style={s.back} onClick={() => { setNoLab(false); setError('') }}>← Back</button>
+        <div style={s.logo}>Sensify<span style={{ color: '#3D5C3C' }}>.</span></div>
+        <div style={{ width: 40 }}></div>
+      </div>
+      <div className="sn-rise" style={s.content}>
+        <div className="sn-micro" style={{ marginBottom: '8px' }}>No lab results</div>
+        <div style={s.title}>You can still start.</div>
+        <div style={s.sub}>Without a lab report there are no flagged foods to begin from, so we review your intake and start you on the most common trigger foods instead. You will see your plan on Home once it is ready, usually within a day.</div>
+        {error && <div style={{ color: '#B5483D', fontSize: '13px', margin: '14px 0 0', lineHeight: 1.5 }}>{error}</div>}
+        <button className="sn-btn" style={{ width: '100%', marginTop: '22px' }} disabled={saving} onClick={() => handleSave(true)}>{saving ? 'Sending…' : 'Continue without lab results'}</button>
+        <button className="sn-btn sn-btn-quiet" style={{ width: '100%', marginTop: '10px' }} onClick={() => { setNoLab(false); setError('') }}>I have results after all</button>
+      </div>
+    </div>
+  )
+
   return (
     <div style={s.wrap}>
       <style>{`@keyframes spin { to { transform: rotate(360deg) } }` + PAGE_CSS}</style>
@@ -443,6 +466,13 @@ Rules:
         <div style={{ fontSize: '12px', color: '#A0A096', lineHeight: 1.55, marginTop: '8px', marginBottom: '4px' }}>
           Your results are stored privately and used only to build your protocol, never sold, never shared outside Sensify. <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{ color: '#3D5C3C', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Privacy</a>
         </div>
+
+        {isDemo() && (
+          <button onClick={() => { setNoLab(true); setMethod('manual'); setError('') }} style={{ width: '100%', textAlign: 'left', background: '#F7F5EE', border: 'none', borderRadius: '16px', padding: '14px 16px', margin: '14px 0 4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '14px', fontWeight: 600, color: '#1C1C1C' }}>
+            I don't have lab results
+            <div style={{ fontSize: '12px', color: '#73736A', fontWeight: 400, marginTop: '3px', lineHeight: 1.5 }}>That's fine for the demo. We'll start you on common trigger foods instead.</div>
+          </button>
+        )}
 
         <div style={s.methodRow}>
           {/* Method switches clear any abandoned file (QA 2026-11-02 #3). */}

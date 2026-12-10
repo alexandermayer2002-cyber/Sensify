@@ -7,8 +7,12 @@ import Onboarding from './pages/Onboarding'
 import Dashboard from './pages/Dashboard'
 import AdminDashboard from './pages/AdminDashboard'
 import { startCheckout } from './utils/checkout'
+import { initDemo, isDemo } from './utils/demo'
 import ResetPassword from './pages/ResetPassword'
 import HouseholdCard from './pages/HouseholdCard'
+
+// Must run before the first render so ?demo is picked up (utils/demo.js).
+initDemo()
 
 export default function App() {
   const [session, setSession] = useState(null)
@@ -178,8 +182,8 @@ export default function App() {
     setIsAdmin(false)
   }
 
-  if (page === 'marketing') return <Marketing onGetStarted={() => startCheckout()} onSignIn={() => setPage('login')} />
-  if (page === 'login') return <Login onSuccess={() => setPage('dashboard')} onSignup={() => startCheckout()} onResumePaid={(email) => { setPaidEmail(email); setPage('signup') }} />
+  if (page === 'marketing') return <Marketing onGetStarted={() => isDemo() ? setPage('signup') : startCheckout()} onSignIn={() => setPage('login')} />
+  if (page === 'login') return <Login onSuccess={() => setPage('dashboard')} onSignup={() => isDemo() ? setPage('signup') : startCheckout()} onResumePaid={(email) => { setPaidEmail(email); setPage('signup') }} />
   if (page === 'reset-password') return <ResetPassword onDone={() => setPage('dashboard')} />
   if (page === 'signup') return <Signup prefillEmail={paidEmail} onSuccess={() => setPage('onboarding')} onLogin={() => setPage('login')} />
   if (page === 'onboarding') return <Onboarding onComplete={() => setPage('dashboard')} />

@@ -47,7 +47,19 @@ const css = `
   .ctd-mascot { width: 40px; height: 40px; margin-bottom: 14px; }
 `
 
-function ExplanationBody({ profile, flaggedCount }) {
+function ExplanationBody({ profile, flaggedCount, noLab }) {
+  // Demo accounts that continued without any lab results (utils/demo.js):
+  // there was no panel, so never call it a clean panel.
+  if (noLab) return (
+    <>
+      <p className="ctd-p">
+        You started without lab results, so there are no flagged foods to begin from. The most reliable place to start is the usual suspects: the foods that most often cause symptoms. You test them directly, through the same structured elimination and reintroduction.
+      </p>
+      <p className="ctd-p">
+        You choose how thorough to go. And if you'd rather not run the full protocol right now, you can simply track your meals and symptoms instead, and start anytime.
+      </p>
+    </>
+  )
   // Two scripts: the clean-panel story, and the low-flag story. Telling a
   // flagged user their panel came back clean contradicts their own lab.
   if (flaggedCount > 0) {
@@ -80,7 +92,7 @@ function ExplanationBody({ profile, flaggedCount }) {
   )
 }
 
-export default function CommonTrackDecision({ session, profile, flaggedCount = 0, onDecided }) {
+export default function CommonTrackDecision({ session, profile, flaggedCount = 0, noLab = false, onDecided }) {
   const [showPopup, setShowPopup] = useState(!profile?.seen_track_intro)
   const [expanded, setExpanded] = useState(false)
   const [tier, setTier] = useState(null)
@@ -149,11 +161,13 @@ export default function CommonTrackDecision({ session, profile, flaggedCount = 0
         <div className="ctd-overlay" onClick={dismissPopup}>
           <div className="ctd-modal" onClick={e => e.stopPropagation()}>
             <button className="ctd-x" onClick={dismissPopup}>✕</button>
-            <div className="ctd-eyebrow">Your results are in</div>
-            {flaggedCount > 0
+            <div className="ctd-eyebrow">{noLab ? 'Your plan is ready' : 'Your results are in'}</div>
+            {noLab
+              ? <div className="ctd-h">Start with the usual suspects.</div>
+              : flaggedCount > 0
               ? <div className="ctd-h">Your flags are real. So is what labs miss.</div>
               : <div className="ctd-h">A clean panel is still an answer.</div>}
-            <ExplanationBody profile={profile} flaggedCount={flaggedCount} />
+            <ExplanationBody profile={profile} flaggedCount={flaggedCount} noLab={noLab} />
             <button className="ctd-btn primary" onClick={dismissPopup}>Got it</button>
           </div>
         </div>
@@ -167,7 +181,7 @@ export default function CommonTrackDecision({ session, profile, flaggedCount = 0
         </div>
         {expanded && (
           <div className="ctd-card-body">
-            <ExplanationBody profile={profile} flaggedCount={flaggedCount} />
+            <ExplanationBody profile={profile} flaggedCount={flaggedCount} noLab={noLab} />
           </div>
         )}
 

@@ -1,3 +1,4 @@
+import { isDemo } from '../utils/demo'
 import React, { useState } from 'react'
 import { supabase } from '../supabase'
 import { isTestAccount } from '../utils/testMode'
@@ -170,7 +171,7 @@ export default function Login({ onSuccess, onSignup, onResumePaid }) {
         <div style={{ textAlign: 'center', marginTop: '12px' }}>
           <span style={{ ...s.link, fontSize: '13px' }} onClick={() => { setMode('forgot'); setError('') }}>Forgot password?</span>
         </div>
-        <div style={s.footer}>Don't have an account? <span style={s.link} onClick={onSignup}>Get started, $399</span></div>
+        <div style={s.footer}>Don't have an account? <span style={s.link} onClick={onSignup}>{isDemo() ? 'Try the demo, free' : 'Get started, $399'}</span></div>
         <div style={{ ...s.footer, marginTop: '8px', fontSize: '12px' }}>Paid but never finished setting up? <span style={s.link} onClick={() => { setMode('resume'); setError('') }}>Continue here</span></div>
       </div>
     </div>
