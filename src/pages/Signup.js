@@ -1,3 +1,4 @@
+import { isDemo, getDemoCode } from '../utils/demo'
 import React, { useState } from 'react'
 import { supabase } from '../supabase'
 
@@ -40,6 +41,26 @@ export default function Signup({ onSuccess, onLogin, prefillEmail }) {
     }
     setLoading(true)
     setError('')
+    // Demo link: the database only accepts emails with a purchase on record,
+    // so register this email as a demo first (netlify/functions/demo-signup.js).
+    if (isDemo() && !prefillEmail) {
+      let ok = false, msg = ''
+      try {
+        const res = await fetch('/.netlify/functions/demo-signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.trim(), code: getDemoCode() }),
+        })
+        const out = await res.json().catch(() => ({}))
+        ok = res.ok && out.ok
+        msg = out.error || ''
+      } catch (e) { msg = '' }
+      if (!ok) {
+        setError(msg || 'Could not reach Sensify to set up your demo. Check your connection and try again.')
+        setLoading(false)
+        return
+      }
+    }
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
