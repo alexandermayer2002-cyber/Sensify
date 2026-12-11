@@ -15,6 +15,9 @@ P=[("X16","no at-home lab kit promise in Marketing (Alex chose copy fix 12-09)",
 ("X76","Signup retry result checked",lambda:bool(re.search(r"(pErr2|retryErr|error: *pErr\w+)",open("src/pages/Signup.js").read()))),
 ("X77","ReintroSurvey cycle-answers read checks error",lambda:bool(re.search(r"data: *cyc2, *error",open("src/pages/ReintroductionSurvey.js").read()))),
 ("X31","post-lab copy fixed",lambda:not g("whenever they arrive","src")),
+("DM1","demo-signup has a per-day/per-code cap (count/limit logic)",lambda:bool(re.search(r"(?i)(daily|per.?day|limit|cap|count)\\w*",open("netlify/functions/demo-signup.js").read().split("DEMO_SIGNUPS",1)[1]) and re.search(r"(?i)\\.select\\([^)]*count|MAX_|rate",open("netlify/functions/demo-signup.js").read()))),
+("DM2","demo-signup checks profiles upsert error",lambda:bool(re.search(r"const \\{[^}]*error[^}]*\\} *= *await supabase\\.from\\('profiles'\\)\\.upsert",open("netlify/functions/demo-signup.js").read()))),
+("DM3","Dashboard intake/lab card not keyed on localStorage isDemo",lambda:"!isDemo()" not in open("src/pages/Dashboard.js").read()),
 ]
 for i,d,f in P:
     try: r=f()
