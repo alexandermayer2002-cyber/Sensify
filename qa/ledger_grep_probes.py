@@ -18,6 +18,8 @@ P=[("X16","no at-home lab kit promise in Marketing (Alex chose copy fix 12-09)",
 ("DM1","demo-signup has a per-day/per-code cap (count/limit logic)",lambda:bool(re.search(r"(?i)(daily|per.?day|limit|cap|count)\\w*",open("netlify/functions/demo-signup.js").read().split("DEMO_SIGNUPS",1)[1]) and re.search(r"(?i)\\.select\\([^)]*count|MAX_|rate",open("netlify/functions/demo-signup.js").read()))),
 ("DM2","demo-signup checks profiles upsert error",lambda:bool(re.search(r"const \\{[^}]*error[^}]*\\} *= *await supabase\\.from\\('profiles'\\)\\.upsert",open("netlify/functions/demo-signup.js").read()))),
 ("DM3","Dashboard intake/lab card not keyed on localStorage isDemo",lambda:"!isDemo()" not in open("src/pages/Dashboard.js").read()),
+("DM4","admin orphan-payment list distinguishes/excludes $0 demo rows",lambda:bool(re.search(r"amount\s*(>|!==|!=)|demo_",open("src/pages/AdminDashboard.js").read().split("loadOrphanPayments = async")[1][:900]))),
+("DM5","isDemo() requires more than any 8-char ?demo value (server-verified)",lambda:"length >= 8" not in open("src/utils/demo.js").read()),
 ]
 for i,d,f in P:
     try: r=f()

@@ -1,7 +1,15 @@
 {
  "rls": [],
  "integrity": [],
- "silent_writes": [],
+ "silent_writes": [
+  {
+   "file": "netlify/functions/demo-signup.js",
+   "line": 53,
+   "table": "profiles",
+   "op": "upsert",
+   "code": "await supabase.from('profiles').upsert({ id: data.user.id, full_name, email, program_phase: 'awaiting_results', created_"
+  }
+ ],
  "copy_promises": [
   {
    "file": "src/utils/protocolEngine.js",
@@ -71,7 +79,7 @@
   },
   {
    "file": "src/pages/Login.js",
-   "line": 115,
+   "line": 116,
    "kind": "notification-promise",
    "code": "<div style={s.sub}>Enter your email and we'll send you a reset link.</div>"
   },
@@ -101,7 +109,7 @@
   },
   {
    "file": "src/pages/Dashboard.js",
-   "line": 473,
+   "line": 474,
    "kind": "physician-claim",
    "code": "// interpretation stays gated behind Layer 2 / physician sign-off."
   },
