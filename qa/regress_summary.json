@@ -1,5 +1,5 @@
 {
- "date": "2612130250",
+ "date": "2612150250",
  "passed": 61,
  "total": 63,
  "results": [
@@ -116,7 +116,7 @@
   {
    "check": "p5.file_stored",
    "ok": true,
-   "detail": "[{'file_path': '7ee2fdd1-8b33-490a-863a-bd06ac807e8b-1797148754289.pdf'}]"
+   "detail": "[{'file_path': '342049d1-59df-443a-b212-1f7a2b923bed-1797321588105.pdf'}]"
   },
   {
    "check": "fleet.elimearly.no_overflow",
@@ -141,12 +141,12 @@
   {
    "check": "fleet.elimearly.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-13"
+   "detail": "no daily_factors row for 2026-12-15"
   },
   {
    "check": "fleet.elimearly.day_counter",
    "ok": true,
-   "detail": "shown=5 expected=5 start=2026-12-09"
+   "detail": "shown=7 expected=7 start=2026-12-09"
   },
   {
    "check": "fleet.elimearly.console_clean",
@@ -176,12 +176,12 @@
   {
    "check": "fleet.elimlate.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-13"
+   "detail": "no daily_factors row for 2026-12-15"
   },
   {
    "check": "fleet.elimlate.day_counter",
    "ok": true,
-   "detail": "shown=44 expected=44 start=2026-10-31"
+   "detail": "shown=46 expected=46 start=2026-10-31"
   },
   {
    "check": "fleet.elimlate.console_clean",
@@ -211,12 +211,12 @@
   {
    "check": "fleet.audit.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-13"
+   "detail": "no daily_factors row for 2026-12-15"
   },
   {
    "check": "fleet.audit.day_counter",
    "ok": true,
-   "detail": "shown=6 expected=6 start=2026-12-08"
+   "detail": "shown=8 expected=8 start=2026-12-08"
   },
   {
    "check": "fleet.audit.console_clean",
@@ -246,7 +246,7 @@
   {
    "check": "fleet.reintro.day_logged",
    "ok": false,
-   "detail": "no daily_factors row for 2026-12-13 | latest rows: [{\"log_date\": \"2026-12-10\", \"created_at\": \"2026-12-11T08:14:15.445023+00:00\"}, {\"log_date\": \"2026-12-09\", \"cr"
+   "detail": "no daily_factors row for 2026-12-15 | latest rows: [{\"log_date\": \"2026-12-10\", \"created_at\": \"2026-12-11T08:14:15.445023+00:00\"}, {\"log_date\": \"2026-12-09\", \"cr"
   },
   {
    "check": "fleet.reintro.verdict_count",
@@ -281,7 +281,7 @@
   {
    "check": "fleet.tracking.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-13"
+   "detail": "no daily_factors row for 2026-12-15"
   },
   {
    "check": "fleet.tracking.console_clean",
