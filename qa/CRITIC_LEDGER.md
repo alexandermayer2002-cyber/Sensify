@@ -16,6 +16,8 @@ have closed some of these; night one must re-test every item rather than trust t
 
 ## OPEN
 
+_Re-tested 2026-12-19: all probes unchanged from 12-18 (X37 X24 X51 X73 X76 X77 X31 DM1-DM5 still FAIL = still open). No src changes in 36h._
+
 **New 2026-12-10 (Critic, demo mode review):**
 | id | found | area | sev | finding | fix | probe | status |
 |---|---|---|---|---|---|---|---|
