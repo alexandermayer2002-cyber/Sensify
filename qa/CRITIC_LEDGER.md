@@ -16,6 +16,37 @@ have closed some of these; night one must re-test every item rather than trust t
 
 ## OPEN
 
+_Re-tested 2026-12-20 (Sunday weekly pass): doors sealed; regress_all 61/63 (X25 date drift + DM2 sentinel); all probes unchanged (X37 X24 X51 X73 X76 X77 X31 N07 DM1-DM5 still FAIL = still open). No src commits in 36h (last 8385dbf 12-09). Weekly ten-area pass: 19 new items below (W-prefix); W-items are code-lens unless marked live._
+
+**New 2026-12-20 (Critic weekly pass; probes in ledger_grep_probes.py):**
+| id | found | area | sev | finding | fix | probe | status |
+|---|---|---|---|---|---|---|---|
+| W2-01 | 12-20 | daily/slip | HIGH | LIVE: slip-up "Pizza" on a Cow Milk/Wheat account gets receipt "since it's not on your flagged list, this is actually useful data rather than a protocol concern." SlipupSurvey.js:134-136 matches only exact labResult.foods names; ignores common-track foods and compound dishes; the AI is told 'not on their flagged list' | match every selected food against the full protocol list plus a dish-to-ingredient map; on no match say "we can't tell whether this contains a food on your plan"; never reassure from a miss | ledger_grep_probes.py W2-01 | OPEN (2026-12-20) |
+| W3-01 | 12-20 | maintain | HIGH | MaintainHub.js:138 `showFull = isComplete` (not maintain_active); ReintroTab.js:179 auto-sets phase complete; only activate-maintain caller is admin-only (AdminDashboard.js:1263/1291). Copy "Maintain begins automatically when your protocol completes" is not true; completed users see the full hub with no billing status and no in-app cancel (cancel-maintain-setup refuses once active; Support.js has none) | [ALEX] make copy true ("we'll email before the first $12.99 charge") or build auto-activation; show billing status; in-app cancel; Reserve CTA for completed non-opted-in users | ledger_grep_probes.py W3-01 | OPEN (2026-12-20) |
+| W3-03 | 12-20 | reintro | HIGH | ReintroTab.js:691-700 handleRestartCycle deletes reintro_daily_logs, THEN updates reintroduction_results, neither error-checked; a failed update after a successful delete wipes logs and keeps old dates, notice closes silently | update first, check error, then delete; inline error | ledger_grep_probes.py W3-03 | OPEN (2026-12-20) |
+| W1-1 | 12-20 | intake | MED | IntakeSurvey.js:~405-412 research-consent write and the preceding shown_milestones read ignore {error}; a read error makes the write replace the whole milestones blob | check both errors; skip write on read error | ledger_grep_probes.py W1-1 | OPEN (2026-12-20) |
+| W2-02 | 12-20 | daily | MED | DailyCheckin.js ~315 daily_compliance upsert error ignored; failure = no YES/NO row, streak/slip-up ask/3-NO audit never fire, user sees "Logged for tonight." | check error, retry message like daily_factors | ledger_grep_probes.py W2-02 | OPEN (2026-12-20) |
+| W2-03 | 12-20 | daily | MED | DailyCheckin.js:267-282 failed symptom_logs insert only console.warn; user told "Logged for tonight", symptom lost (weekly insight reads it) | "symptom note didn't save, tap to retry" | - | OPEN (2026-12-20) |
+| W2-04 | 12-20 | weekly | MED | WeeklyCheckin.js:505-508,517-518 profiles/weekly_checkins updates unchecked; backfill failure leaves empty insight in History/Home; current_week written, never read | check errors, retry once | - | OPEN (2026-12-20) |
+| W3-02 | 12-20 | maintain/ask | MED | Hub sells "Ask Sensify, unlimited" but ai-proxy.js:58-67 lifts the 25/day cap only when maintain_active; completed users without admin activation hit "You've reached today's limit" | with W3-01 or soften copy | - | OPEN (2026-12-20) |
+| W3-04 | 12-20 | reintro | MED | ReintroTab.js:604-621 startReintro inserts cycle then updates profile; failure shows developer text "...update blocked (check RLS policy on reintroduction_results / profiles)" and leaves an orphan open cycle (retry duplicates) | roll back; plain copy; inline error | ledger_grep_probes.py W3-04 | OPEN (2026-12-20) |
+| W3-05 | 12-20 | ask | MED | AskSensify send() clears input and image before the call; on error "Sorry, I had trouble with that" and the typed text/photo is gone | restore in catch or Retry chip | - | OPEN (2026-12-20) |
+| W3-06 | 12-20 | maintain | MED | MaintainHub.js:181 load() `catch (e) {}`, never checks fm/rr errors; failed read shows "Your verdicts will appear here..." to a finished customer | load-error + retry state (as FoodMap.js:80-82) | - | OPEN (2026-12-20) |
+| W3-07 | 12-20 | history | MED | CheckinHistory.js:458-473 loadCheckins ignores error; failed fetch shows "Your first entry opens on day 7." in week 6 | retry state | - | OPEN (2026-12-20) |
+| W1-2 | 12-20 | marketing | LOW | LIVE: /login, /signup, /about render the full marketing home (same body as /) | route to login or open Sign in view | - | OPEN (2026-12-20) |
+| W1-3 | 12-20 | science | LOW | /science uses "IgG", "panel", "washout" with no gloss | gloss at first use | - | OPEN (2026-12-20) |
+| W2-05 | 12-20 | slip/audit | LOW | em dashes in user strings: SlipupSurvey.js:121, ComplianceAudit.js:98,166,643 (DESIGN.md rule 1) | comma/period | - | OPEN (2026-12-20) |
+| W2-06 | 12-20 | daily | LOW | "Logged for tonight." appears twice on the post-save screen (DailyCheckin.js:420 and :381) | drop the :381 prefix | - | OPEN (2026-12-20) |
+| W2-07 | 12-20 | daily | LOW | symptom intensity pills teal/amber/red (DailyCheckin.js:487-490): verdict colours off-verdict (X71 class) | forest chip | - | OPEN (2026-12-20) |
+| W2-08 | 12-20 | daily | LOW | "Done for today" and slip-up "Submit" disabled with no hint of what is missing | "Still needed: sleep, stress, water" | - | OPEN (2026-12-20) |
+| W2-09 | 12-20 | weekly | LOW | Week 1 asks "compared to last week" with no last week; Compliance "Fully" accepted after logged NOs | "compared to before you started"; show slips beside the question | - | OPEN (2026-12-20) |
+| W2-10 | 12-20 | admin | LOW | profiles.streak read by AdminDashboard.js:443,1188 never written (X51 from the admin side) | fold into X51 | ledger_grep_probes.py X51 | OPEN (2026-12-20) |
+| W3-08 | 12-20 | design | LOW | verdict colours off-verdict: CheckinHistory.js:438-442 COMPLIANCE_COLORS, MaintainHub ActivityRow dots, MapHealth.js:39 (X71 class) | forest/ink | - | OPEN (2026-12-20) |
+| W3-09 | 12-20 | ask | LOW | AskSensify user message for photo is '📷 Photo' (emoji, X13 class) | "Photo" | - | OPEN (2026-12-20) |
+| W3-10 | 12-20 | reintro | LOW | ReintroductionSurvey.js:~231 raw alert("Couldn't restart the cycle..." + e.message) (X73 class) | inline error | - | OPEN (2026-12-20) |
+
+Notes: N01 looks fixed in code (cancel detaches only the sensify_maintain-tagged card) but pre-deploy reservations are untagged; stays OPEN pending live test. X50/F02 did NOT reproduce live tonight ("One night in a row" on both reward and Home): candidate to close after a day-2 probe. X04 still fixed. Unverified suspicion, not logged: after test-skip +4 Home said "Six nights in a row" with 3 real logs (likely test-skip date shifting).
+
 _Re-tested 2026-12-19: all probes unchanged from 12-18 (X37 X24 X51 X73 X76 X77 X31 DM1-DM5 still FAIL = still open). No src changes in 36h._
 
 **New 2026-12-10 (Critic, demo mode review):**
