@@ -16,6 +16,8 @@ have closed some of these; night one must re-test every item rather than trust t
 
 ## OPEN
 
+_Re-tested 2026-12-25 (Friday; no src/netlify/public commits in 36h, bundle main.c9cd5c66 unchanged, no deep walk):_ doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 61/63 (fleet.reintro.day_logged X25 date drift + sentinel DM2, both known); all probes identical to 12-24 (every OPEN probe still FAIL = still open; M01 FAIL as before). Digest ok: no open tickets, no lab waiting. 0 closed / 0 new.
+
 _Re-tested 2026-12-24 (Thursday; no src/netlify/public commits in 36h, bundle main.c9cd5c66 unchanged, no deep walk):_ doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 61/63 (fleet.reintro.day_logged X25 date drift + sentinel DM2, both known); all probes identical to 12-23 (every OPEN probe still FAIL = still open; M01 FAIL as before). Digest ok: no open tickets, no lab waiting. 0 closed / 0 new.
 
 _Re-tested 2026-12-23 (Wednesday; no src/netlify/public commits in 36h, bundle main.c9cd5c66 unchanged, no deep walk):_ doors sealed (6/6 test-function probes 403, digest no-key/wrong-key 403, TEST MODE gate regex unchanged); regress_all 61/63 (fleet.reintro.day_logged X25 date drift + sentinel DM2, both known); all probes identical to 12-22 (every OPEN probe still FAIL = still open; M01 FAIL as before). Digest ok: no open tickets, no lab waiting. 0 closed / 0 new.
