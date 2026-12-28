@@ -1,7 +1,7 @@
 {
- "date": "2612270306",
- "passed": 61,
- "total": 63,
+ "date": "2612280307",
+ "passed": 58,
+ "total": 61,
  "results": [
   {
    "check": "mkt.example_labels",
@@ -104,19 +104,9 @@
    "detail": "Sensify.\nSign out\nHome\nReintro\nVerdicts\nAsk\nMore\nYou're tracking, not testing.\nReintroduction is the testing phase of the full protocol, which you chose to skip"
   },
   {
-   "check": "p5.upload_extracted",
-   "ok": true,
-   "detail": "\u2190 Back\nSensify.\nYour lab results\nAdd your test results.\nYour test report lists foods with a reaction level next to each (words like \"elevated\", \"high\", or a col"
-  },
-  {
-   "check": "p5.upload_no_error",
-   "ok": true,
-   "detail": "Sensify.\nSign out\nHome\nReintro\nVerdicts\nAsk\nMore\nGood evening,\nQA.\n\nYou're set. Day 1 begins tomorrow.\n\nElimination phase\nStarts tomorrow.\nYour elimination phas"
-  },
-  {
-   "check": "p5.file_stored",
-   "ok": true,
-   "detail": "[{'file_path': '34796bff-189a-4e86-badf-da251284408c-1798359265144.pdf'}]"
+   "check": "p5.walk",
+   "ok": false,
+   "detail": "ne\nplaywright._impl._errors.TimeoutError: Locator.fill: Timeout 9000ms exceeded.\nCall log:\n  - waiting for get_by_placeholder(\"you@email.com\").first\n\n"
   },
   {
    "check": "fleet.elimearly.no_overflow",
@@ -141,12 +131,12 @@
   {
    "check": "fleet.elimearly.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-27"
+   "detail": "no daily_factors row for 2026-12-28"
   },
   {
    "check": "fleet.elimearly.day_counter",
    "ok": true,
-   "detail": "shown=5 expected=5 start=2026-12-23"
+   "detail": "shown=6 expected=6 start=2026-12-23"
   },
   {
    "check": "fleet.elimearly.console_clean",
@@ -176,12 +166,12 @@
   {
    "check": "fleet.elimlate.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-27"
+   "detail": "no daily_factors row for 2026-12-28"
   },
   {
    "check": "fleet.elimlate.day_counter",
    "ok": true,
-   "detail": "shown=45 expected=45 start=2026-11-13"
+   "detail": "shown=46 expected=46 start=2026-11-13"
   },
   {
    "check": "fleet.elimlate.console_clean",
@@ -211,12 +201,12 @@
   {
    "check": "fleet.audit.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-27"
+   "detail": "no daily_factors row for 2026-12-28"
   },
   {
    "check": "fleet.audit.day_counter",
    "ok": true,
-   "detail": "shown=8 expected=8 start=2026-12-20"
+   "detail": "shown=9 expected=9 start=2026-12-20"
   },
   {
    "check": "fleet.audit.console_clean",
@@ -246,7 +236,7 @@
   {
    "check": "fleet.reintro.day_logged",
    "ok": false,
-   "detail": "no daily_factors row for 2026-12-27 | latest rows: [{\"log_date\": \"2026-12-23\", \"created_at\": \"2026-12-24T08:14:41.232901+00:00\"}, {\"log_date\": \"2026-12-22\", \"cr"
+   "detail": "no daily_factors row for 2026-12-28 | latest rows: [{\"log_date\": \"2026-12-23\", \"created_at\": \"2026-12-24T08:14:41.232901+00:00\"}, {\"log_date\": \"2026-12-22\", \"cr"
   },
   {
    "check": "fleet.reintro.verdict_count",
@@ -281,7 +271,7 @@
   {
    "check": "fleet.tracking.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-27"
+   "detail": "no daily_factors row for 2026-12-28"
   },
   {
    "check": "fleet.tracking.console_clean",
