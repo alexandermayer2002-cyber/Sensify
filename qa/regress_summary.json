@@ -1,5 +1,5 @@
 {
- "date": "2612290251",
+ "date": "2612300251",
  "passed": 61,
  "total": 63,
  "results": [
@@ -111,12 +111,12 @@
   {
    "check": "p5.upload_no_error",
    "ok": true,
-   "detail": "Sensify.\nSign out\nHome\nReintro\nVerdicts\nAsk\nMore\nGood evening,\nQA.\n\nYou're set. Day 1 begins tomorrow.\n\nElimination phase\nStarts tomorrow.\nYour elimination phas"
+   "detail": "\u2190 Back\nSensify.\nYour lab results\nAdd your test results.\nYour test report lists foods with a reaction level next to each (words like \"elevated\", \"high\", or a col"
   },
   {
    "check": "p5.file_stored",
    "ok": true,
-   "detail": "[{'file_path': 'e525084b-8f62-44cd-a148-faf2970e0a72-1798531173424.pdf'}]"
+   "detail": "[{'file_path': '1e4a647a-7028-4643-89af-ad0556dc4a8a-1798617610313.pdf'}]"
   },
   {
    "check": "fleet.elimearly.no_overflow",
@@ -141,12 +141,12 @@
   {
    "check": "fleet.elimearly.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-29"
+   "detail": "no daily_factors row for 2026-12-30"
   },
   {
    "check": "fleet.elimearly.day_counter",
    "ok": true,
-   "detail": "shown=7 expected=7 start=2026-12-23"
+   "detail": "shown=8 expected=8 start=2026-12-23"
   },
   {
    "check": "fleet.elimearly.console_clean",
@@ -176,12 +176,12 @@
   {
    "check": "fleet.elimlate.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-29"
+   "detail": "no daily_factors row for 2026-12-30"
   },
   {
    "check": "fleet.elimlate.day_counter",
    "ok": true,
-   "detail": "shown=47 expected=47 start=2026-11-13"
+   "detail": "shown=48 expected=48 start=2026-11-13"
   },
   {
    "check": "fleet.elimlate.console_clean",
@@ -211,12 +211,12 @@
   {
    "check": "fleet.audit.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-29"
+   "detail": "no daily_factors row for 2026-12-30"
   },
   {
    "check": "fleet.audit.day_counter",
    "ok": true,
-   "detail": "shown=10 expected=10 start=2026-12-20"
+   "detail": "shown=11 expected=11 start=2026-12-20"
   },
   {
    "check": "fleet.audit.console_clean",
@@ -246,7 +246,7 @@
   {
    "check": "fleet.reintro.day_logged",
    "ok": false,
-   "detail": "no daily_factors row for 2026-12-29 | latest rows: [{\"log_date\": \"2026-12-23\", \"created_at\": \"2026-12-24T08:14:41.232901+00:00\"}, {\"log_date\": \"2026-12-22\", \"cr"
+   "detail": "no daily_factors row for 2026-12-30 | latest rows: [{\"log_date\": \"2026-12-23\", \"created_at\": \"2026-12-24T08:14:41.232901+00:00\"}, {\"log_date\": \"2026-12-22\", \"cr"
   },
   {
    "check": "fleet.reintro.verdict_count",
@@ -281,7 +281,7 @@
   {
    "check": "fleet.tracking.day_logged",
    "ok": true,
-   "detail": "no daily_factors row for 2026-12-29"
+   "detail": "no daily_factors row for 2026-12-30"
   },
   {
    "check": "fleet.tracking.console_clean",
